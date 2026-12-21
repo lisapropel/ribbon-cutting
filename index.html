@@ -1,0 +1,1258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sam ribbon cutting walkthrough</title>
+<meta name="claude:search" content="An interactive presentation for the ribbon cutting of Sam, VCET's digital brain built with Propel. Click through features, the tech behind them, a look back at how each one evolved, a ribbon you cut on screen, a live Rose, Thorn, Bud board, and what comes next. Warm peach slides with a smiling star mascot rising from an open book.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Nunito+Sans:ital,opsz,wght@0,6..12,300..800;1,6..12,300..600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#17120f;--ink2:#4f4640;--mute:#8a8580;--line:#eadfd7;--acc:#e8702a;--acc2:#c9531f;--peach:#fdf1ea;--peach2:#fbe3d4;--card:#fff;--sticky:#fbeda6}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;overflow:hidden}
+body{font:300 16px/1.45 "Nunito Sans",Avenir,"Avenir Next",system-ui,sans-serif;color:var(--ink);background:radial-gradient(120% 90% at 75% 0%,#f6cdb4 0%,#f7e6dc 35%,#f4ede8 60%,#efd2c1 100%)}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:var(--acc2)}
+img{display:block}
+#vp{position:fixed;inset:0;overflow:hidden}
+#stage{position:absolute;left:50%;top:50%;width:1280px;height:832px;flex:none;transform-origin:center;transform:translate(-50%,-50%);background:radial-gradient(70% 60% at 72% -10%,#f5c6a8 0%,rgba(245,198,168,0) 70%),radial-gradient(60% 80% at -10% 100%,#efc8b2 0%,rgba(239,200,178,0) 70%),#f6ece6}
+.logos{position:absolute;left:22px;top:18px;display:flex;gap:18px;align-items:center}
+.logos img{height:17px;width:auto}
+.logos img+img{height:19px}
+/* section tabs */
+#tabs{position:absolute;right:24px;top:13px;display:flex;gap:2px}
+#tabs button{border:0;background:none;padding:6px 10px;border-radius:999px;font:600 11px/1 "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:#9a8b80}
+#tabs button:hover{background:rgba(255,255,255,.6);color:var(--ink)}
+#tabs button.on{background:#fff;color:var(--acc2)}
+/* slides */
+section.s{position:absolute;left:19px;top:53px;width:1242px;height:765px;background:var(--card);border-radius:16px;overflow:hidden;opacity:0;visibility:hidden;transition:opacity .45s ease,transform .45s ease;transform:translateY(8px)}
+section.s.on{opacity:1;visibility:visible;transform:none}
+.hd{position:absolute;left:47px;top:38px;right:47px}
+.eb{font:400 15px/1 "JetBrains Mono",monospace;letter-spacing:.16em;color:var(--mute);text-transform:uppercase;margin:0 0 10px}
+h1,h2,h3{margin:0;font-weight:300}
+h2{font-size:38px;line-height:1.1;letter-spacing:-.005em}
+h3{font-weight:600;font-size:17px}
+.pill{display:inline-flex;align-items:center;gap:8px;background:var(--peach);color:#e06a2c;font:600 11px/1 "JetBrains Mono",monospace;letter-spacing:.12em;text-transform:uppercase;padding:6px 12px;border-radius:5px}
+.pill::before{content:"";width:9px;height:9px;border:1.5px solid currentColor;border-radius:2px}
+ul{margin:8px 0 0;padding-left:20px}
+li{margin:3px 0}
+.z{cursor:zoom-in;transition:transform .2s,box-shadow .2s}
+.z:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(120,60,20,.14)}
+.shot{border:1px solid var(--line);border-radius:4px;object-fit:cover;object-position:top;background:#f7efe9}
+.hint{position:absolute;font:600 11px/1 "JetBrains Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--acc)}
+.hint::before{content:"● ";animation:blink 1.6s infinite}
+@keyframes blink{50%{opacity:.25}}
+.dash{border:1.5px dashed #f0a070;background:#fff6f1;border-radius:8px}
+/* nav */
+#nav{position:absolute;right:30px;bottom:22px;display:flex;align-items:center;gap:6px;z-index:5;background:rgba(255,255,255,.85);backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:999px;padding:4px}
+#nav button{border:0;background:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:17px;color:var(--ink2)}
+#nav button:hover{background:var(--peach)}
+#nav button:focus-visible,.btn:focus-visible,#tabs button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+#count{font:600 12px/1 "JetBrains Mono",monospace;color:var(--mute);min-width:52px;text-align:center}
+#bar{position:absolute;left:19px;right:19px;bottom:14px;height:2px;border-radius:2px;background:rgba(232,112,42,.15);overflow:hidden}
+#bar i{display:block;height:100%;background:var(--acc);width:0;transition:width .4s}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;background:var(--acc);color:#fff;font-weight:700;font-size:15px;padding:10px 34px;border-radius:999px;box-shadow:0 6px 18px rgba(232,112,42,.3);transition:transform .15s,background .15s;text-decoration:none}
+.btn:hover{background:#d9611d;transform:translateY(-1px)}
+.btn.ghost{background:#fff;color:var(--acc2);border:1.5px solid #f3c3a4;box-shadow:none;padding:8px 20px;font-size:14px}
+.btn.ghost:hover{background:var(--peach)}
+/* overlays */
+.ov{position:fixed;inset:0;z-index:50;display:none;place-items:center;background:rgba(40,22,12,.45);backdrop-filter:blur(4px);padding:3vh 3vw}
+.ov.on{display:grid;animation:fade .25s}
+@keyframes fade{from{opacity:0}}
+.ov .x{position:absolute;top:14px;right:16px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;font-size:22px;color:var(--ink)}
+#lb img{max-width:94vw;max-height:86vh;border-radius:8px;background:#fff;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+#lb p{color:#fff;text-align:center;margin:10px 0 0;font-weight:600}
+#fd .box{background:#fff;border-radius:18px;width:min(1120px,94vw);max-height:90vh;overflow:auto;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:40px;padding:44px 48px;align-items:center;position:relative}
+#fd .box .x{top:12px;right:12px;background:var(--peach)}
+#fd .media{border-radius:22px;background:linear-gradient(135deg,#efe6df,#f3d2bd);padding:26px}
+#fd .media img{width:100%;border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.08);cursor:zoom-in}
+#fd ul{font-size:19px;line-height:1.45}
+#fd .row{display:flex;gap:10px;margin-top:26px;flex-wrap:wrap}
+#ov-list .box{background:#fff;border-radius:18px;width:min(980px,94vw);max-height:88vh;overflow:auto;padding:34px 40px;position:relative}
+#ov-list .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:22px 28px;margin-top:18px}
+#ov-list h4{margin:0 0 6px;font:600 11px/1 "JetBrains Mono",monospace;letter-spacing:.12em;color:var(--acc2);text-transform:uppercase}
+#ov-list button.it{display:block;width:100%;text-align:left;border:0;background:none;padding:6px 8px;border-radius:6px;font-size:15px}
+#ov-list button.it:hover{background:var(--peach)}
+#ov-list button.it.cur{background:var(--peach2);font-weight:700}
+#ov-list .keys{margin-top:22px;color:var(--mute);font-size:13px}
+kbd{font:600 11px "JetBrains Mono",monospace;border:1px solid var(--line);border-radius:4px;padding:1px 5px;background:#faf6f3}
+.frag{opacity:0;transform:translateY(10px);transition:opacity .4s,transform .4s}
+.frag.on{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* ---- slide specifics ---- */
+#start{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+#start img.hero{width:380px;height:380px;margin:-40px 0 -6px;animation:float 5s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-8px)}}
+#start .eb{color:#8d8782;letter-spacing:.2em;font:500 15px/1 "Nunito Sans";margin-bottom:12px}
+#start h1{font-size:38px;margin-bottom:26px}
+#start .date{position:absolute;bottom:32px;left:0;right:0;font-weight:500;font-size:16px}
+
+#features .grid{position:absolute;left:290px;top:170px;right:50px;display:grid;grid-template-columns:repeat(3,1fr);gap:40px 40px}
+#features .tile{border:0;background:none;padding:0;text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px}
+#features .tile span{font-size:17px;font-weight:400}
+#features .tile .th{width:100%;height:182px;border-radius:4px;overflow:hidden;background:linear-gradient(135deg,#efe6df,#f3d2bd);padding:10px 22px 0;transition:transform .2s,box-shadow .2s}
+#features .tile:hover .th{transform:translateY(-4px);box-shadow:0 14px 30px rgba(120,60,20,.16)}
+#features .tile .th img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:6px 6px 0 0}
+#features .tile .th.np{display:grid;place-items:center;padding:20px}
+#features .tile .th.np div{background:#fff;border-radius:8px;width:100%;height:100%;padding:16px;text-align:left;display:flex;flex-direction:column;gap:8px}
+.sk{height:8px;border-radius:4px;background:#efe4dc}
+#features .mascot{position:absolute;left:40px;top:300px;width:200px}
+#features .hint{left:47px;bottom:28px}
+
+#tech .ic{position:absolute;width:60px;height:60px;object-fit:contain}
+#tech .dn{position:absolute;left:108px;top:192px;display:flex}
+#tech .dn b{width:23px;height:23px;border-radius:50%;display:grid;place-items:center;color:#fff;font:700 9px/1 sans-serif}
+#tech .dn b+b{margin-left:-3px;background:#d8306f}
+#tech .dn b:first-child{background:#2a56e0}
+#tech svg.wires{position:absolute;inset:0;pointer-events:none}
+#tech .book{position:absolute;left:326px;top:166px;width:390px;border:0;background:none;padding:0}
+#tech .book img{width:100%}
+#tech .ast{position:absolute;left:754px;top:338px;width:72px;height:72px;border:0;background:none;padding:0}
+#tech .ast .bot{width:100%;height:100%;display:block;animation:bob 3.2s ease-in-out infinite}
+#tech .ast .cl{position:absolute;right:-12px;bottom:-4px;width:26px;height:26px;background:#fff;border-radius:50%;padding:3px;box-shadow:0 2px 8px rgba(120,60,20,.25)}
+@keyframes bob{50%{transform:translateY(-4px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+#tech .out{position:absolute;left:1038px;width:100px;text-align:center;border:0;background:none;padding:0;color:var(--acc);font:600 10px/1.3 "Nunito Sans";letter-spacing:.08em;text-transform:uppercase}
+#tech .out .g{width:48px;height:42px;margin:0 auto 6px;display:grid;place-items:center}
+#tech .out img{width:48px}
+#tech .cap{position:absolute;font-size:16px;line-height:1.4;font-weight:400;text-align:center}
+#tech .layer{position:absolute;left:362px;top:588px;width:569px;height:100px;display:grid;grid-template-columns:1fr 1fr}
+#tech .layer button,#tech .cap.b{border:0;background:none;padding:10px 18px;font-size:16px;font-weight:400;line-height:1.4;border-radius:8px}
+#tech .layer button:hover,#tech .cap.b:hover{background:rgba(232,112,42,.09)}
+#tech .layer button.on,#tech .cap.b.on{color:var(--acc2);font-weight:700}
+#tech .tc{position:absolute;top:129px;width:250px;height:445px;background:rgba(255,255,255,.93);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:8px;padding:18px 18px;opacity:0;visibility:hidden;transform:translateY(12px) scale(.98);transition:all .35s;box-shadow:0 18px 40px rgba(120,60,20,.12)}
+#tech .tc.on{opacity:1;visibility:visible;transform:none}
+#tech .tc .t{font:500 10px/1 "JetBrains Mono",monospace;letter-spacing:.12em;color:#666;margin-bottom:16px;display:flex;justify-content:space-between}
+#tech .tc .t button{border:0;background:none;padding:0;font-size:15px;line-height:10px;color:#666}
+#tech .tc h3{font-weight:500;font-size:16.5px;margin:0 0 6px}
+#tech .tc p{margin:0 0 14px;font-size:15.5px;font-weight:400;line-height:1.42}
+#tech .hint{left:47px;bottom:30px}
+#tech .all{position:absolute;right:250px;bottom:24px}
+
+.av{border-radius:50%;object-fit:cover;flex:none;background:#eee}
+#faves .qs{position:absolute;left:47px;right:120px;top:168px;display:flex;flex-direction:column}
+#faves .q{display:grid;grid-template-columns:236px minmax(0,1fr);gap:32px;align-items:center;padding:26px 0;border-top:1px solid var(--line)}
+#faves .q:first-child{border-top:0;padding-top:8px}
+#faves .who{display:flex}
+#faves .who .av{width:72px;height:72px;border:3px solid #fff;box-shadow:0 0 0 1px var(--line)}
+#faves .who .av+.av{margin-left:-10px}
+#faves .q h3{font:600 11px/1 "JetBrains Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--acc2);margin:0 0 14px}
+#faves blockquote{margin:0;position:relative;padding-left:34px;font-size:21px;font-weight:300;font-style:italic;line-height:1.4;color:var(--ink)}
+#faves blockquote::before{content:"“";position:absolute;left:0;top:-6px;font-size:54px;line-height:1;color:var(--acc);font-style:normal}
+#faves .team{position:absolute;left:47px;bottom:34px;font-size:14px;color:var(--ink2);font-weight:400}
+
+#journey{display:flex;flex-direction:column;align-items:center;justify-content:center}
+#journey img{width:520px;margin-top:-40px}
+#journey button{border:0;background:none;font-size:38px;font-weight:300;padding:4px 16px;border-radius:12px;margin-top:-10px}
+#journey button:hover{background:var(--peach)}
+
+#north-star .brief{position:absolute;left:47px;top:190px;width:331px;border:1px solid #e8d3c4;border-radius:3px;padding:6px 8px;font:400 10.5px/1.45 "Nunito Sans";color:#333}
+#north-star .brief p{margin:0}
+#north-star .brief ul{padding-left:18px}
+#north-star .duo{position:absolute;left:172px;top:414px;display:flex}
+#north-star .duo img{width:44px;height:44px;border:2px solid #fff}
+#north-star .duo img+img{margin-left:-6px}
+#north-star .board{position:absolute;left:501px;top:190px;width:559px;height:506px;border:1px solid #ecd5c6;display:grid;grid-template-columns:1fr 1fr;padding:22px 0}
+#north-star .col{display:flex;flex-direction:column;align-items:center;text-align:center;font-weight:400}
+#north-star .col img{width:74px;height:74px;border:3px solid #fff;box-shadow:0 0 0 1px #ddd}
+#north-star .col b{font-weight:700;font-size:11px;margin:20px 0 14px}
+#north-star .col .q{font-size:10.5px;line-height:1.35;color:#333;margin-bottom:10px}
+#north-star .st{width:94px;min-height:52px;background:var(--sticky);box-shadow:0 2px 3px rgba(0,0,0,.12);font:400 8px/1.35 "Nunito Sans";padding:7px 6px;display:grid;place-items:center;transition:transform .2s;color:#222}
+#north-star .st:hover{transform:scale(1.9) rotate(-1.5deg);z-index:2;position:relative}
+#north-star .st.big{font-size:11px}
+#north-star .col .lab{font-size:10.5px;margin:30px 0 14px}
+#north-star .star{position:absolute;right:46px;top:196px;width:150px;background:var(--peach);border-radius:14px;padding:16px 16px;font-weight:300;font-style:italic;font-size:17px;line-height:1.3}
+#north-star .star .eb{font-style:normal;font-size:10px;color:var(--acc2);margin-bottom:8px}
+
+.lbk .pill{position:absolute;left:47px;top:157px}
+.lbk .cols{position:absolute;left:47px;right:47px;top:197px;display:grid;gap:18px}
+.lbk .cols .shot{width:100%;height:286px}
+.lbk .cap{position:absolute;left:47px;right:47px;top:566px;display:grid;gap:18px}
+.lbk .cap h3{font-weight:500;font-size:16.5px;margin:0 0 6px}
+.lbk .cap ul{font-size:14px;font-weight:400;margin:0;padding-left:20px;line-height:1.4}
+.lbk .cap li{margin:1px 0}
+
+.lbk .ph{height:286px;display:grid;place-items:center;color:#d98a5c;font:600 12px/1 "JetBrains Mono",monospace;letter-spacing:.1em;text-transform:uppercase}
+#prototyping .a{position:absolute;left:47px;top:192px;width:574px}
+#prototyping .a .shot{width:100%}
+#prototyping .a .big{height:275px;object-fit:cover}
+#prototyping .a .sm{display:grid;grid-template-columns:240px 318px;gap:16px;margin-top:16px}
+#prototyping .a .sm .shot{height:146px}
+#prototyping .b{position:absolute;left:703px;top:192px;width:347px}
+#prototyping .b .shot{width:100%;height:237px}
+#prototyping .b .shot+.shot{margin-top:16px;height:183px;object-fit:contain;background:#fff}
+
+#designing .glow{position:absolute;left:30px;top:220px;width:180px;filter:drop-shadow(0 0 30px rgba(160,220,160,.6))}
+#designing .shot{position:absolute;object-fit:cover}
+
+#numbers .stats{position:absolute;left:47px;right:47px;top:190px;display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+#numbers .stat{background:var(--peach);border-radius:14px;padding:28px 26px 26px;min-height:220px}
+#numbers .stat:nth-child(4n+1){background:#fbe6d9}
+#numbers .num{font-size:46px;font-weight:300;line-height:1;margin:0 0 10px;color:var(--acc2);font-variant-numeric:tabular-nums}
+#numbers .lab{margin:0;font-size:15px;font-weight:400;color:var(--ink2);line-height:1.35}
+#numbers .stat.wide{grid-column:span 1;background:#fff;border:1.5px dashed #f0a070;display:flex;flex-direction:column;justify-content:center}
+
+#ribbon{background:radial-gradient(70% 70% at 50% 45%,#fff 0%,#fdf1ea 60%,#f8ddcc 100%)}
+#ribbon .pre,#ribbon .post{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;transition:opacity .6s}
+#ribbon .pre h2{font-size:52px;margin:6px 0 230px}
+#ribbon .pre p{font-size:19px;color:var(--ink2);font-weight:400;margin:0 0 220px}
+#ribbon .band{position:absolute;left:-20px;right:-20px;top:420px;height:64px;display:flex;pointer-events:none}
+#ribbon .band i{flex:1;background:linear-gradient(180deg,#f06a4f,#d8402e 55%,#b83223);box-shadow:0 6px 14px rgba(150,40,20,.28);transition:transform 1.1s cubic-bezier(.5,-0.2,.4,1),opacity 1.1s}
+#ribbon .band i:first-child{border-radius:0 4px 4px 0;transform-origin:left center}
+#ribbon .band i:last-child{border-radius:4px 0 0 4px;transform-origin:right center}
+#ribbon .bow{position:absolute;left:50%;top:400px;width:110px;height:104px;margin-left:-55px;transition:opacity .4s,transform .6s}
+#ribbon .cut{position:absolute;left:50%;top:540px;transform:translateX(-50%);font-size:18px;padding:14px 38px}
+#ribbon .cut svg{width:22px;height:22px}
+#ribbon .post{opacity:0;pointer-events:none}
+#ribbon .post img{width:470px;margin-top:-30px}
+#ribbon .post h2{font-size:46px;margin:-6px 0 10px}
+#ribbon .post p{font-size:17px;color:var(--ink2);font-weight:400;max-width:720px;margin:0 0 6px}
+#ribbon.done .pre{opacity:0;pointer-events:none}
+#ribbon.done .post{opacity:1;pointer-events:auto}
+#ribbon.done .band i:first-child{transform:translateX(-60%) rotate(-14deg);opacity:0}
+#ribbon.done .band i:last-child{transform:translateX(60%) rotate(14deg);opacity:0}
+#ribbon .cut{transition:opacity .3s}
+#ribbon.done .cut{opacity:0;pointer-events:none}
+#ribbon.done .bow{opacity:0;transform:translateY(60px) rotate(30deg)}
+#ribbon canvas{position:absolute;inset:0;pointer-events:none}
+#ribbon .again{position:absolute;left:47px;bottom:28px;border:0;background:none;color:var(--mute);font-size:13px;text-decoration:underline}
+
+#retro .cols{position:absolute;left:47px;right:47px;top:170px;bottom:78px;display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+#retro .col{display:flex;flex-direction:column;min-height:0}
+#retro .col h3{font-weight:300;font-size:30px;margin:0}
+#retro .col .sub{color:var(--mute);font-size:14px;font-weight:400;margin:2px 0 12px}
+#retro .list{flex:1;overflow:auto;display:flex;flex-wrap:wrap;align-content:flex-start;gap:10px;padding:4px 2px}
+#retro .note{position:relative;width:calc(50% - 5px);min-height:84px;padding:10px 12px 12px;font-size:14px;font-weight:400;line-height:1.35;box-shadow:0 2px 4px rgba(0,0,0,.1);animation:pop .3s;word-break:break-word}
+@keyframes pop{from{transform:scale(.8);opacity:0}}
+#retro .note button{position:absolute;top:2px;right:4px;border:0;background:none;color:rgba(0,0,0,.35);font-size:16px;padding:2px 4px}
+#retro .note button:hover{color:#000}
+#retro [data-k=rose] .note{background:#fbd9d6}
+#retro [data-k=thorn] .note{background:#e3e9d3}
+#retro [data-k=bud] .note{background:var(--sticky)}
+#retro form{display:flex;gap:6px;margin-top:10px}
+#retro input{flex:1;font:400 16px "Nunito Sans";border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:#fcf9f7}
+#retro input:focus{outline:2px solid #f3c3a4;border-color:#f3c3a4}
+#retro form button{border:0;background:var(--peach);border-radius:8px;padding:0 14px;font-weight:700;color:var(--acc2)}
+#retro .tools{position:absolute;left:47px;bottom:28px;display:flex;gap:16px;align-items:center;font-size:13px;color:var(--mute)}
+#retro .tools button{border:0;background:none;color:var(--acc2);font-weight:700;padding:4px 0;font-size:13px}
+
+#agents .vs{position:absolute;left:47px;right:47px;top:150px;display:grid;grid-template-columns:1fr 1fr;gap:18px}
+#agents .vs div{border-radius:12px;padding:14px 20px;font-size:15px;font-weight:400;line-height:1.4}
+#agents .vs div:first-child{background:#f5f1ee}
+#agents .vs div:last-child{background:var(--peach)}
+#agents .vs b{display:block;font:600 11px/1 "JetBrains Mono",monospace;letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px;color:var(--mute)}
+#agents .vs div:last-child b{color:var(--acc2)}
+#agents .tabs{position:absolute;left:47px;right:47px;top:262px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+#agents .tabs button{text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:14px 18px;transition:all .2s}
+#agents .tabs button:hover{border-color:#f3c3a4}
+#agents .tabs button.on{border-color:var(--acc);background:#fff9f5;box-shadow:0 8px 20px rgba(232,112,42,.12)}
+#agents .tabs .n{font:600 11px/1 "JetBrains Mono",monospace;color:var(--acc);letter-spacing:.1em}
+#agents .tabs h3{font-weight:400;font-size:22px;margin:6px 0 4px}
+#agents .tabs p{margin:0;font-size:14px;font-weight:400;color:var(--ink2);line-height:1.4}
+#agents .panel{position:absolute;left:47px;right:47px;top:430px;display:grid;grid-template-columns:1.1fr 1fr 1fr .8fr;gap:18px}
+#agents .panel div{border-top:2px solid var(--acc);padding-top:12px;font-size:15px;font-weight:400;line-height:1.45;animation:fade .35s}
+#agents .panel b{display:block;font:600 11px/1 "JetBrains Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin-bottom:8px}
+#agents .panel .tl{font-size:22px;font-weight:300;line-height:1.25;color:var(--acc2)}
+
+#support img{position:absolute;left:60px;top:170px;width:420px}
+#support .note{position:absolute;left:114px;top:533px;width:284px;padding:16px 14px;text-align:center;font-size:15px;font-weight:400;line-height:1.45}
+#support .list{position:absolute;left:527px;top:248px;width:600px}
+#support .list h3{font-weight:300;font-size:28px}
+#support ul{font-size:26px;line-height:1.3;padding-left:42px;margin-top:4px}
+#support li{margin:2px 0}
+
+#handover .cols{position:absolute;left:47px;right:47px;top:180px;display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+#handover .c .t{font:600 12px/1 "JetBrains Mono",monospace;letter-spacing:.14em;color:var(--acc2);margin:0 0 12px}
+#handover .c .b{background:var(--peach);border-radius:16px;padding:26px 22px;font-size:18px;font-weight:400;line-height:1.45;min-height:300px}
+#handover .c:nth-child(even) .b{background:#f7efe9}
+#handover .foot{position:absolute;left:47px;right:47px;top:560px;display:flex;gap:16px;align-items:center;font-size:16px;font-weight:400;color:var(--ink2)}
+
+#nudge .stp{position:absolute;top:220px}
+#nudge .cap{position:absolute;top:572px;font-size:16px;font-weight:400;line-height:1.4}
+#nudge .em{width:280px;border:1px solid #e6d4c8;border-radius:2px;background:#fff;font:400 10px/1.4 Arial,sans-serif;color:#333;padding:10px 12px}
+#nudge .em ul{padding-left:16px;margin:4px 0}
+#nudge .em+.em{margin-top:6px;display:flex;gap:10px}
+#nudge .em .r{font-size:12.5px;line-height:1.35}
+#nudge .nt{width:184px;padding:12px 16px;font-size:13px;font-weight:400;line-height:1.35}
+#nudge .nt+.nt{margin-top:12px}
+#nudge .mail{width:250px;border:1px solid #e0d4cc;border-radius:8px;padding:16px 16px;font-size:14px;font-weight:400;line-height:1.4}
+#nudge .mail .t{font:500 10px/1 "JetBrains Mono",monospace;letter-spacing:.12em;color:#777;margin-bottom:14px}
+#nudge .mail h3{font-weight:500;font-size:16px;margin:0 0 10px}
+#nudge .mail p{margin:0 0 10px}
+#nudge .ava{display:flex}
+#nudge .ava .av{width:76px;height:76px}
+#nudge .ava span{width:76px;height:76px;border-radius:50%;background:#f4855e;color:#fff;display:grid;place-items:center;font-size:36px;font-weight:300;margin-left:-10px;border:3px solid #fff}
+#nudge .arrow{position:absolute;top:300px;color:#f0a070;font-size:22px}
+#nudge .hint{right:250px;bottom:32px}
+
+.nx .cards{position:absolute;left:47px;right:47px;top:180px;bottom:80px;display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.nx .card{border-radius:18px;background:linear-gradient(160deg,#fdf3ec,#f8e3d6);padding:30px 32px;display:flex;flex-direction:column;gap:22px}
+.nx .card .vis{flex:1;background:#fff;border-radius:12px;padding:22px;display:flex;flex-direction:column;gap:12px;justify-content:center;box-shadow:0 6px 18px rgba(120,60,20,.06)}
+.nx .card p{margin:0;font-size:19px;font-weight:400;line-height:1.4}
+.nx .chip{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:6px 14px;font-size:13px;font-weight:600;background:var(--peach);color:var(--acc2)}
+.nx .lrow{display:flex;align-items:center;gap:12px}
+.nx .dot{width:34px;height:34px;border-radius:50%;background:#f3d6c4;flex:none}
+.nx .tag{font:600 10px/1 "JetBrains Mono",monospace;letter-spacing:.1em;color:var(--acc);text-transform:uppercase}
+.nx .layers{display:flex;flex-direction:column;gap:8px;align-items:stretch}
+.nx .layers div{border-radius:8px;padding:10px 14px;font-size:14px;font-weight:600;display:flex;justify-content:space-between}
+.nx .cyc{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;text-align:center;font-size:13px;font-weight:600}
+.nx .cyc div{background:var(--peach);border-radius:10px;padding:14px 6px;position:relative}
+.nx .cyc div:not(:last-child)::after{content:"→";position:absolute;right:-11px;top:50%;transform:translateY(-50%);color:var(--acc)}
+
+#links .list{position:absolute;left:47px;right:47px;top:180px;display:flex;flex-direction:column;gap:18px}
+#links a.big{display:flex;align-items:center;gap:26px;background:var(--peach);border:2px solid var(--acc2);border-radius:20px;padding:26px 34px;color:var(--ink);text-decoration:none;font-size:30px;font-weight:700;transition:transform .2s}
+#links a.big:hover{transform:translateX(6px)}
+#links a.sm{display:flex;align-items:center;gap:22px;padding:6px 34px;color:var(--ink2);font-size:21px;font-weight:400}
+#links svg{flex:none}
+#links .end{position:absolute;right:60px;bottom:40px;width:230px}
+
+/* next-beyond */
+#next-beyond .stp{position:absolute;top:190px}
+#next-beyond .cap{position:absolute;top:556px;margin:0;font-size:16px;font-weight:400;line-height:1.4}
+#next-beyond .arrow{position:absolute;top:300px;color:#f0a070;font-size:22px;line-height:1}
+#next-beyond .hint{right:250px;bottom:32px}
+#next-beyond .mono{font:600 9.5px/1.2 "JetBrains Mono",monospace;letter-spacing:.1em;text-transform:uppercase}
+/* step 1: the meeting + what VCET already knows */
+#next-beyond .ava{display:flex}
+#next-beyond .ava .av{width:76px;height:76px}
+#next-beyond .ava span{width:76px;height:76px;border-radius:50%;background:#7a9e7e;color:#fff;display:grid;place-items:center;font-size:36px;font-weight:300;margin-left:-10px;border:3px solid #fff}
+#next-beyond .ev{width:196px;margin-top:18px;border:1px solid #e6d4c8;border-left:3px solid var(--acc);border-radius:6px;background:#fff;padding:9px 12px;font-size:13px;font-weight:400;line-height:1.35}
+#next-beyond .ev .mono{color:var(--acc2);margin-bottom:5px}
+#next-beyond .ev b{display:block;font-size:14px;font-weight:700}
+#next-beyond .old{width:196px;margin-top:12px;background:var(--sticky);box-shadow:0 2px 3px rgba(0,0,0,.1);padding:10px 12px;font-size:13px;font-weight:400;line-height:1.35;color:#222}
+#next-beyond .old .mono{color:#8a7a2a;margin-bottom:4px}
+/* step 2: what Sam finds out on the open web */
+#next-beyond .src{width:244px;border:1px solid var(--line);border-radius:8px;background:#fff;padding:9px 12px;font-size:13px;font-weight:400;line-height:1.35;box-shadow:0 4px 12px rgba(120,60,20,.05)}
+#next-beyond .src+.src{margin-top:8px}
+#next-beyond .src .mono{color:var(--acc);margin-bottom:4px}
+#next-beyond .src.faint{opacity:.5;box-shadow:none;padding:7px 12px}
+#next-beyond .src.faint .mono{color:var(--mute)}
+/* step 3: checked against notes + HubSpot */
+#next-beyond .nt{width:216px;padding:11px 14px;font-size:13px;font-weight:400;line-height:1.35}
+#next-beyond .nt+.nt{margin-top:12px}
+#next-beyond .nt.drop{border:1.5px solid var(--line);border-radius:8px;background:#faf7f5;color:var(--mute)}
+/* step 4: the pre-meeting brief */
+#next-beyond .mail{width:336px;border:1px solid #e0d4cc;border-radius:8px;background:#fff;padding:14px 16px;font-size:13px;font-weight:400;line-height:1.35}
+#next-beyond .mail .t{font:500 10px/1 "JetBrains Mono",monospace;letter-spacing:.12em;color:#777;margin-bottom:10px}
+#next-beyond .mail h3{font-weight:500;font-size:16px;margin:0 0 6px}
+#next-beyond .mail .sub{font:600 10px/1.2 "JetBrains Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--acc2);margin:0 0 6px}
+#next-beyond .mail ul{margin:0;padding-left:16px}
+#next-beyond .mail li{margin:0 0 7px}
+#next-beyond .mail .ci{display:block;font:500 9px/1.3 "JetBrains Mono",monospace;letter-spacing:.08em;color:var(--mute);margin-top:2px}
+#next-beyond .mail .ask{margin-top:9px;background:var(--peach);border-radius:6px;padding:8px 10px}
+/* next-portfolio */
+#next-portfolio .stp{position:absolute;top:180px}
+#next-portfolio .cap{position:absolute;top:572px;margin:0;font-size:16px;font-weight:400;line-height:1.4}
+#next-portfolio .arrow{position:absolute;top:290px;color:#f0a070;font-size:22px}
+#next-portfolio .hint{right:250px;bottom:32px}
+#next-portfolio .mono{font:600 9px/1 "JetBrains Mono",monospace;letter-spacing:.1em;text-transform:uppercase}
+#next-portfolio .src{color:var(--mute);font-size:10.5px;line-height:1.3}
+/* step 1: today's newsfeed panel */
+#next-portfolio .feed{width:232px;border:1px solid var(--line);border-radius:8px;background:#fff;padding:12px 14px;box-shadow:0 6px 18px rgba(120,60,20,.06)}
+#next-portfolio .feed .top{display:flex;align-items:center;gap:8px;margin-bottom:12px;color:var(--mute)}
+#next-portfolio .feed .top .av{width:22px;height:22px}
+#next-portfolio .feed .row{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px solid #f3ebe5}
+#next-portfolio .feed .lg{width:26px;height:26px;border-radius:6px;flex:none;display:grid;place-items:center;color:#fff;font-weight:700;font-size:12px}
+#next-portfolio .feed .h{font-size:12.5px;font-weight:600;line-height:1.3}
+/* step 2: signals for one company */
+#next-portfolio .sig{width:252px;border:1px solid var(--line);border-radius:8px;background:#fff;padding:12px 14px;box-shadow:0 6px 18px rgba(120,60,20,.06)}
+#next-portfolio .sig .co{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+#next-portfolio .sig .co b{font-size:14px;font-weight:700}
+#next-portfolio .sig .row{display:grid;grid-template-columns:58px minmax(0,1fr);gap:8px;align-items:start;padding:7px 0;border-top:1px solid #f3ebe5}
+#next-portfolio .sig .row .mono{color:var(--acc);padding-top:3px}
+#next-portfolio .sig .row div{font-size:12.5px;font-weight:600;line-height:1.3}
+/* step 3: sorted buckets */
+#next-portfolio .bk{width:214px;border-radius:8px;padding:11px 14px}
+#next-portfolio .bk+.bk{margin-top:10px}
+#next-portfolio .bk .mono{color:var(--acc2);margin-bottom:6px}
+#next-portfolio .bk b{display:block;font-size:15px;font-weight:700;line-height:1.25}
+#next-portfolio .bk span{display:block;font-size:12px;font-weight:400;color:var(--ink2);line-height:1.3}
+#next-portfolio .bk.call{border:1.5px dashed #f0a070;background:#fff6f1}
+#next-portfolio .bk.yay{background:var(--peach2)}
+#next-portfolio .bk.calm{background:#f5f1ee}
+#next-portfolio .bk.calm .mono{color:var(--mute)}
+/* step 4: the payoff, in the Monday Brief */
+#next-portfolio .mail{width:322px;border:1px solid #e0d4cc;border-radius:8px;background:#fff;padding:14px 16px;font-size:12.5px;font-weight:400;line-height:1.4;box-shadow:0 10px 26px rgba(120,60,20,.1)}
+#next-portfolio .mail .t{font:500 10px/1 "JetBrains Mono",monospace;letter-spacing:.12em;color:#777;margin-bottom:12px}
+#next-portfolio .mail h3{font-weight:600;font-size:15.5px;line-height:1.3;margin:0 0 8px}
+#next-portfolio .mail p{margin:0 0 4px}
+#next-portfolio .mail ul{margin:4px 0 8px;padding-left:16px}
+#next-portfolio .mail li{margin:2px 0}
+#next-portfolio .mail li i{font-style:normal;color:var(--mute);font-size:11px}
+#next-portfolio .mail .acts{display:flex;align-items:center;gap:6px;margin:8px 0 10px}
+#next-portfolio .mail .acts span{border-radius:999px;padding:5px 10px;font-size:11px;font-weight:700;white-space:nowrap}
+#next-portfolio .mail .acts .p{background:var(--acc);color:#fff}
+#next-portfolio .mail .acts .g{border:1.5px solid #f3c3a4;color:var(--acc2)}
+#next-portfolio .mail .yay{display:flex;gap:8px;align-items:flex-start;background:var(--peach);border-radius:6px;padding:8px 10px;font-size:11.5px;line-height:1.35}
+#next-portfolio .mail .yay .av{width:22px;height:22px}
+/* next-layers */
+#next-layers .stp{position:absolute;top:166px}
+#next-layers .cap{position:absolute;top:616px;margin:0;font-size:18px;font-weight:400;line-height:1.35;color:var(--ink)}
+#next-layers .cap b{color:var(--acc2);font-weight:700}
+#next-layers .arrow{position:absolute;top:330px;color:#f0a070;font-size:24px}
+#next-layers .hint{right:250px;bottom:32px}
+#next-layers .ct{background:#fff;border:1px solid #e6d4c8;border-radius:10px;padding:16px;box-shadow:0 8px 22px rgba(120,60,20,.07)}
+#next-layers .mono{font:600 10px/1 "JetBrains Mono",monospace;letter-spacing:.1em;text-transform:uppercase}
+#next-layers .who{display:flex;gap:10px;align-items:center}
+#next-layers .ini{width:44px;height:44px;border-radius:50%;background:#7f9c8a;color:#fff;display:grid;place-items:center;font-size:17px;font-weight:600;flex:none}
+#next-layers .nm{font-size:17px;font-weight:700;line-height:1.2}
+#next-layers .rl{font-size:13px;font-weight:400;color:var(--ink2);line-height:1.3}
+/* step 1: today's card */
+#next-layers .s1{width:240px}
+#next-layers .s1 .lab{color:var(--mute);margin:16px 0 10px}
+#next-layers .s1 .src{margin:0 0 9px}
+#next-layers .s1 .src .mono{color:var(--acc);display:block;margin-bottom:4px}
+#next-layers .s1 .src div{font-size:14px;font-weight:400;line-height:1.3}
+#next-layers .s1 .gap{border-top:1px dashed #e6d4c8;margin-top:12px;padding-top:10px}
+#next-layers .s1 .gap div{display:flex;justify-content:space-between;font-size:14px;font-weight:400;color:#b0a49b;line-height:1.6}
+/* step 2: the stack */
+#next-layers .s2{width:270px}
+#next-layers .s2 .base{padding:12px 14px}
+#next-layers .s2 .base .rl{font:600 10px/1.4 "JetBrains Mono",monospace;letter-spacing:.06em;color:var(--mute);margin-top:3px}
+#next-layers .s2 .ly{position:relative;border-radius:9px;padding:10px 14px 10px 16px;margin-top:8px;box-shadow:0 4px 12px rgba(120,60,20,.06)}
+#next-layers .s2 .ly::before{content:"";position:absolute;left:0;top:8px;bottom:8px;width:4px;border-radius:0 3px 3px 0}
+#next-layers .s2 .ly .mono{display:block;margin-bottom:5px}
+#next-layers .s2 .ly b{display:block;font-size:14.5px;font-weight:700;line-height:1.3}
+#next-layers .s2 .ly span{display:block;font-size:12.5px;font-weight:400;color:var(--ink2);line-height:1.3;margin-top:2px}
+#next-layers .s2 .mc{background:#fde7da;margin-left:6px}#next-layers .s2 .mc::before{background:#e8702a}#next-layers .s2 .mc .mono{color:#c9531f}
+#next-layers .s2 .lu{background:#fbefd9;margin-left:12px}#next-layers .s2 .lu::before{background:#d99a2b}#next-layers .s2 .lu .mono{color:#a8701a}
+#next-layers .s2 .ms{background:#e8efdc;margin-left:18px}#next-layers .s2 .ms::before{background:#6f9a52}#next-layers .s2 .ms .mono{color:#4f7a36}
+/* step 3: Nicole asks */
+#next-layers .s3{width:232px}
+#next-layers .s3 .me{display:flex;gap:12px;align-items:center;margin-bottom:14px}
+#next-layers .s3 .me .av{width:64px;height:64px;border:3px solid #fff;box-shadow:0 0 0 1px var(--line)}
+#next-layers .s3 .me div{font-size:14px;font-weight:400;color:var(--ink2);line-height:1.3}
+#next-layers .s3 .me b{display:block;color:var(--ink);font-size:16px}
+#next-layers .s3 .ask .mono{color:var(--acc);margin-bottom:10px;display:block}
+#next-layers .s3 .q{font-size:18px;font-weight:400;line-height:1.35;border:1.5px solid #f3c3a4;border-radius:8px;padding:10px 12px;background:#fffaf7}
+#next-layers .s3 .q::after{content:"";display:inline-block;width:2px;height:18px;background:var(--acc);margin-left:3px;vertical-align:-3px;animation:blink 1.1s infinite}
+/* step 4: the payoff */
+#next-layers .s4{width:279px;border-color:#f3c3a4}
+#next-layers .s4>.mono{color:var(--acc)}
+#next-layers .s4 h3{font-size:16px;font-weight:700;margin:7px 0 6px;line-height:1.25}
+#next-layers .s4 .row{padding:6px 0;border-top:1px solid var(--line)}
+#next-layers .s4 .row b{font-size:15px;font-weight:700;line-height:1.3}
+#next-layers .s4 .row i{display:block;font-style:normal;font-size:12.5px;font-weight:400;color:var(--mute);line-height:1.3}
+#next-layers .s4 .row em{display:block;font-style:normal;font-size:12.5px;font-weight:600;color:var(--acc2);line-height:1.35;margin-top:1px}
+#next-layers .s4 .sug{margin-top:8px;background:var(--peach);border-radius:8px;padding:9px 11px;font-size:13px;font-weight:400;line-height:1.35}
+#next-layers .s4 .rc{margin-top:8px;color:var(--mute);font-size:9.5px}
+/* next-pipeline */
+#next-pipeline .lab{position:absolute;top:160px;margin:0;font:600 12px/1 "JetBrains Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--acc2)}
+#next-pipeline .stp{position:absolute;top:188px}
+#next-pipeline .cap{position:absolute;top:556px;margin:0;font-size:17px;font-weight:400;line-height:1.4;color:var(--ink)}
+#next-pipeline .arrow{position:absolute;top:320px;color:#f0a070;font-size:22px;line-height:1}
+#next-pipeline .hint{right:250px;bottom:32px}
+#next-pipeline .card{border:1px solid #e6d4c8;border-radius:8px;background:#fff;padding:12px 14px;font-size:12.5px;font-weight:400;line-height:1.35;color:#333}
+#next-pipeline .card+.card,#next-pipeline .card+.flag,#next-pipeline .card+.wk{margin-top:10px}
+#next-pipeline .t{font:500 10px/1 "JetBrains Mono",monospace;letter-spacing:.12em;color:#888;text-transform:uppercase;margin:0 0 10px}
+#next-pipeline .who{display:flex;align-items:center;gap:9px}
+#next-pipeline .ini{width:30px;height:30px;border-radius:50%;background:#6f8fb0;color:#fff;display:grid;place-items:center;font-size:12px;font-weight:700;flex:none}
+#next-pipeline .who b{display:block;font-size:13px;color:#222}
+#next-pipeline .addr{font:400 11px/1.3 "JetBrains Mono",monospace;color:#555}
+#next-pipeline .new{background:#fff1c2;border-radius:3px;padding:0 3px}
+#next-pipeline .subj{font-weight:700;font-size:13px;margin:10px 0 4px;color:#222}
+#next-pipeline .sig{margin-top:8px;padding-top:6px;border-top:1px solid #f0e6df;font-size:11px;color:#777}
+#next-pipeline .li{display:flex;gap:9px;align-items:flex-start}
+#next-pipeline .li i{font:700 12px/1 Arial,sans-serif;font-style:normal;background:#0a66c2;color:#fff;border-radius:3px;width:20px;height:20px;display:grid;place-items:center;flex:none;margin-top:1px}
+#next-pipeline .mute{color:#8a8580;font-size:11px}
+#next-pipeline .down{text-align:center;color:var(--acc);font-size:16px;line-height:1;margin:6px 0}
+#next-pipeline .ex{border:1px solid var(--line);background:#faf6f3;border-radius:6px;padding:8px 10px}
+#next-pipeline .ev{list-style:none;padding:0;margin:10px 0 0;font-size:13px}
+#next-pipeline .ev li{margin:0 0 5px;padding-left:18px;position:relative}
+#next-pipeline .ev li::before{content:"✓";position:absolute;left:0;color:#3f8f5a;font-weight:700}
+#next-pipeline .ok{margin-top:8px;background:#eaf4ec;color:#2f6e44;border-radius:6px;padding:7px 10px;font-weight:700;font-size:12.5px}
+#next-pipeline .row{padding:8px 0;border-top:1px solid #f0e6df}
+#next-pipeline .row .k{font:600 10px/1 "JetBrains Mono",monospace;letter-spacing:.1em;color:#999;text-transform:uppercase;margin-bottom:5px}
+#next-pipeline .row s{color:#9a918a}
+#next-pipeline .row .nv{font-weight:700;font-size:13.5px;color:#222}
+#next-pipeline .rc{display:inline-block;margin-top:3px;font:500 10.5px/1.2 "JetBrains Mono",monospace;color:var(--acc2);background:var(--peach);border-radius:4px;padding:2px 6px}
+#next-pipeline .sync{margin-top:2px;font-size:11.5px;color:#2f6e44;font-weight:700}
+#next-pipeline .flag{padding:10px 12px;font-size:13px;font-weight:400;line-height:1.35}
+#next-pipeline .flag b{color:var(--acc2)}
+#next-pipeline .btns{display:flex;gap:6px;margin-top:8px}
+#next-pipeline .btns span{border-radius:999px;padding:4px 11px;font-size:12px;font-weight:700;background:var(--acc);color:#fff}
+#next-pipeline .btns span+span{background:#fff;color:var(--acc2);border:1px solid #f3c3a4}
+#next-pipeline .brief{padding:14px 16px;font-size:14px;line-height:1.4}
+#next-pipeline .brief h3{font-weight:500;font-size:16px;margin:0 0 8px;color:#222}
+#next-pipeline .brief p{margin:0 0 8px}
+#next-pipeline .brief p:last-child{margin:0}
+#next-pipeline .src{color:#8a8580;font-size:12px}
+#next-pipeline .wk{display:flex;gap:10px;align-items:flex-start;background:var(--peach);border-radius:8px;padding:10px 12px;font-size:12.5px;font-weight:400;line-height:1.35;color:var(--ink2)}
+#next-pipeline .wk .av{width:30px;height:30px}
+#next-pipeline .wk b{display:block;color:var(--ink);font-size:14px;margin-bottom:2px}
+
+#bonus-network .pill{position:absolute;left:47px;top:150px}
+#bonus-network .shot{position:absolute;left:47px;top:190px;width:820px;height:533px;object-fit:cover;object-position:center;border-radius:10px;box-shadow:0 12px 30px rgba(120,60,20,.1)}
+#bonus-network .txt{position:absolute;left:905px;top:190px;width:290px}
+#bonus-network .txt ul{font-size:17px;font-weight:400;line-height:1.45;padding-left:20px;margin:0}
+#bonus-network .txt li{margin:0 0 14px}
+#bonus-network .txt blockquote{margin:22px 0 0;padding:14px 16px;background:var(--peach);border-radius:12px;font-size:15px;font-style:italic;font-weight:300;line-height:1.4}
+#bonus-network .txt blockquote span{display:block;margin-top:6px;font:600 10px/1 "JetBrains Mono",monospace;letter-spacing:.1em;text-transform:uppercase;font-style:normal;color:var(--acc2)}
+
+/* one-time intro animation on Let's Go */
+#intro{position:fixed;inset:0;z-index:40;background:#fdfafa;display:grid;place-items:center;opacity:0;visibility:hidden;transition:opacity .7s ease,visibility .7s}
+#intro.on{opacity:1;visibility:visible}
+#intro video{width:min(92vh,92vw);height:min(92vh,92vw);object-fit:contain;background:#fdfafa}
+#skip{position:absolute;right:28px;bottom:24px;border:0;background:rgba(255,255,255,.8);border-radius:999px;padding:8px 18px;font:600 11px/1 "JetBrains Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);opacity:.55}
+#skip:hover{opacity:1;color:var(--acc2)}
+
+#thanks{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:radial-gradient(70% 70% at 50% 40%,#fff 0%,#fdf1ea 65%,#f8ddcc 100%)}
+#thanks .duo{display:flex;align-items:center;gap:28px;margin-bottom:26px}
+#thanks .duo .av{width:150px;height:150px;border:5px solid #fff;box-shadow:0 12px 30px rgba(120,60,20,.15)}
+#thanks .duo img.star{width:110px;height:110px;margin:0 -14px;position:relative;z-index:1;filter:drop-shadow(0 6px 14px rgba(232,112,42,.25))}
+#thanks h2{font-size:52px;margin:6px 0 16px}
+#thanks p.l{font-size:20px;font-weight:400;color:var(--ink2);max-width:760px;margin:0 0 8px;line-height:1.45}
+#thanks .sig{margin-top:22px;font:600 12px/1 "JetBrains Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--acc2)}
+</style>
+</head>
+<body>
+<div id="vp"><div id="stage">
+<div class="logos"><img src="img/vcet.svg" alt="VCET"><img src="img/propel.svg" alt="Propel"></div>
+<nav id="tabs" aria-label="Sections"></nav>
+
+<!-- 1 START -->
+<section class="s" id="start" data-sec="Intro" data-title="Sam: VCET's Digital Brain">
+  <img class="hero" src="img/sam-book.webp" alt="Sam, a smiling star rising from an open book">
+  <p class="eb">PROJECT RIBBON CUTTING</p>
+  <h1>Sam: VCET’s Digital Brain</h1>
+  <button class="btn" id="letsgo">Let’s Go →</button>
+  <p class="date">December 2026</p>
+</section>
+
+<!-- 2 FEATURES MENU -->
+<section class="s" id="features" data-sec="Features" data-title="Sam: VCET's agentic team member">
+  <div class="hd"><p class="eb">Product features</p><h2>Sam: VCET’s agentic team member</h2></div>
+  <img class="mascot" src="img/sam-book.webp" alt="" aria-hidden="true">
+  <div class="grid" id="ftiles"></div>
+  <p class="hint">Click a feature to open it</p>
+</section>
+
+<!-- 2b BONUS: NETWORK GRAPH -->
+<section class="s" id="bonus-network" data-sec="Features" data-title="Bonus feature: Network Graph">
+  <div class="hd"><p class="eb">Bonus feature</p><h2>Sam: The Network Graph</h2></div>
+  <span class="pill">Bonus</span>
+  <img class="shot z" src="img/network-graph.webp" alt="The Network Graph: VCET's full network clustered by industry around Dave and Nicole">
+  <div class="txt"><ul>
+    <li><b>VCET’s full network</b> on one map, with Dave and Nicole at the centre.</li>
+    <li><b>Clustered by industry:</b> energy storage, VC, AI &amp; data, agtech and more.</li>
+    <li><b>Dive into a cluster</b> or try different groupings: contacts, companies, skills, locations.</li>
+    <li><b>Find a person</b> and see how they connect to the team.</li></ul>
+    <blockquote>I’ve been dreaming of this feature for over a year and it’s great to see it in action.<span>Builder’s fave</span></blockquote></div>
+  <p class="hint" style="left:905px;top:610px">Click the graph to enlarge</p>
+</section>
+
+<!-- 3 TECH -->
+<section class="s" id="tech" data-sec="Features" data-title="The tech behind the scenes">
+  <div class="hd"><p class="eb">Product architecture</p><h2>The tech behind the scenes</h2></div>
+  <svg class="wires" viewBox="0 0 1242 765" aria-hidden="true">
+    <defs><linearGradient id="wg" x1="0" x2="1"><stop offset="0" stop-color="#f7b9a0" stop-opacity=".2"/><stop offset=".5" stop-color="#f7b9a0"/><stop offset="1" stop-color="#b8e3c0"/></linearGradient>
+    <filter id="wb"><feGaussianBlur stdDeviation="1.4"/></filter></defs>
+    <g fill="none" stroke="url(#wg)" stroke-width="4" filter="url(#wb)" opacity=".9">
+      <path d="M190 245 C300 245 350 300 352 385"/><path d="M190 317 C290 317 340 340 352 385"/>
+      <path d="M190 450 C290 450 340 430 352 385"/><path d="M190 530 C300 530 350 470 352 385"/>
+      <path d="M672 377 L1020 377"/><path d="M842 377 C900 377 930 296 1020 296"/><path d="M842 377 C900 377 930 455 1020 455"/>
+    </g>
+  </svg>
+  <div class="dn"><b>D</b><b>N</b></div>
+  <img class="ic" src="img/i-linkedin.webp" alt="LinkedIn" style="left:100px;top:233px">
+  <img class="ic" src="img/i-hubspot.webp" alt="HubSpot" style="left:100px;top:315px">
+  <img class="ic" src="img/i-gmail.webp" alt="Gmail" style="left:100px;top:397px">
+  <img class="ic" src="img/i-gcal.webp" alt="Google Calendar" style="left:100px;top:475px">
+  <button class="book" data-tc="0" aria-label="Open: the database"><img src="img/sam-book.webp" alt="Sam rising from the book"></button>
+  <button class="ast" data-tc="1" aria-label="Open: the harness (a general agent; currently Claude)"><svg class="bot" viewBox="0 0 64 64" aria-hidden="true"><line x1="32" y1="4" x2="32" y2="13" stroke="#c9531f" stroke-width="3" stroke-linecap="round"/><circle cx="32" cy="4" r="3.5" fill="#e8702a"/><rect x="11" y="13" width="42" height="34" rx="11" fill="#fff" stroke="#e8702a" stroke-width="3.5"/><rect x="4" y="25" width="5" height="11" rx="2.5" fill="#e8702a"/><rect x="55" y="25" width="5" height="11" rx="2.5" fill="#e8702a"/><circle cx="23" cy="30" r="4.6" fill="#e8702a"/><circle cx="41" cy="30" r="4.6" fill="#e8702a"/><path d="M24 40h16" stroke="#e8702a" stroke-width="3" stroke-linecap="round"/><path d="M22 47v6h20v-6" fill="none" stroke="#e8702a" stroke-width="3.5" stroke-linejoin="round"/></svg><img class="cl" src="img/asterisk.webp" alt="Claude"></button>
+  <button class="out" data-tc="2" style="top:252px"><div class="g"><img src="img/i-gmail.webp" alt=""></div>Pre &amp; post<br>meeting</button>
+  <button class="out" data-tc="2" style="top:350px"><div class="g"><svg width="34" height="42" viewBox="0 0 34 42" aria-hidden="true"><rect x="2" y="6" width="30" height="34" rx="4" fill="#e8702a"/><rect x="10" y="2" width="14" height="8" rx="2" fill="#e8702a" stroke="#fff" stroke-width="2"/><path d="M11 20h12M11 26h12M11 32h8" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg></div>Dashboard</button>
+  <button class="out" data-tc="2" style="top:428px"><div class="g"><svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="#e8702a" stroke-width="2.6" aria-hidden="true"><circle cx="13" cy="10" r="5"/><circle cx="27" cy="10" r="5"/><path d="M4 22c0-4 4-6 9-6s9 2 9 6"/><path d="M18 22c0-4 4-6 9-6s9 2 9 6"/><circle cx="13" cy="28" r="4"/><circle cx="27" cy="28" r="4"/><path d="M5 39c0-3 3-5 8-5s8 2 8 5M19 39c0-3 3-5 8-5s8 2 8 5"/></svg></div>Ask Sam</button>
+  <p class="cap" style="left:43px;top:604px;width:180px">Disparate sources of contacts, history, and context</p>
+  <div class="layer dash">
+    <button data-tc="0">A database that consolidates the information</button>
+    <button data-tc="1">A harness (sets of instructions) that tells agents when, what, and what <i>not</i> to read</button>
+  </div>
+  <button class="cap b" data-tc="2" style="left:968px;top:600px;width:220px">The interaction experience</button>
+
+  <div class="tc" style="left:379px"><div class="t"><span>💡&#xFE0E; TECHNICAL DESIGN</span><button aria-label="Close" data-tcx>✕</button></div>
+    <h3>One Sam Address Book</h3><p>Combines LinkedIn and HubSpot and matches people across job changes. Flags uncertain matches instead of guessing.</p>
+    <h3>Privacy by Design</h3><p>Invite-only Google sign-in</p><p>Reads only what is needed to generate each brief in real time</p><p>Google Firestore: Using VCET’s Google Cloud</p></div>
+  <div class="tc" style="left:661px"><div class="t"><span>TECHNICAL DESIGN</span><button aria-label="Close" data-tcx>✕</button></div>
+    <h3>Built for Any Model</h3><p>Models can be swapped without rebuilding Sam: currently uses Claude</p>
+    <h3>Line by line citations</h3><p>AI-written findings in a brief must cite a record Sam actually read. Code checks the citations before it sends.</p></div>
+  <div class="tc" style="left:948px"><div class="t"><span>TECHNICAL DESIGN</span><button aria-label="Close" data-tcx>✕</button></div>
+    <h3>Automated Workflows</h3><p>Briefs are timed based on the Calendar for pre and post, no prompts needed</p>
+    <h3>Iteration Built in</h3><p>Runs are logged with model, time and tokens, and failures alert Propel</p><p>Feedback for Pre-Meeting brief and Ask Sam built into the system</p></div>
+  <p class="hint">Click each layer to open it</p>
+  <button class="btn ghost all" id="tcall">Open all three</button>
+</section>
+
+<!-- 4 BUILDER'S FAVES -->
+<section class="s" id="faves" data-sec="Features" data-title="Builder's Faves">
+  <div class="hd"><p class="eb">Product architecture</p><h2>Builder’s Faves</h2></div>
+  <div class="qs">
+    <div class="q"><div class="who"><img class="av" src="img/p-b1.webp" alt=""><img class="av" src="img/p-b2.webp" alt=""><img class="av" src="img/p-b3.webp" alt=""></div>
+      <div><h3>Ask Sam</h3><blockquote>Ask Sam for sure.</blockquote></div></div>
+    <div class="q"><div class="who"><img class="av" src="img/p-lisa.webp" alt=""></div>
+      <div><h3>Fluid Interaction between Email &amp; Dashboard</h3><blockquote>To design something that fits directly into the existing workflow and see that executed is always so satisfying. The promise was no behavioural change - and we fit all the major interactions in there!</blockquote></div></div>
+    <div class="q"><div class="who"><img class="av" src="img/p-b5.webp" alt=""></div>
+      <div><h3>Future Feature: Network Graph</h3><blockquote>I’ve been dreaming of this feature for over a year and it’s great to see it in action.</blockquote></div></div>
+  </div>
+  <p class="team">Propel project team: Woody De Kafou (Technical Lead) · Lisa Guo (Engagement &amp; Design Lead) · Niko Hosn, Misha Vovchak, Henry Guo (Development)</p>
+</section>
+
+<!-- 5 JOURNEY -->
+<section class="s" id="journey" data-sec="Look back" data-title="The Project Journey">
+  <img src="img/sam-journey.webp" alt="Sam reading through a pile of notes and sketches">
+  <button data-go="next">The Project Journey →</button>
+</section>
+
+<!-- 6 NORTH STAR -->
+<section class="s" id="north-star" data-sec="Look back" data-title="Our North Star">
+  <div class="hd"><p class="eb">Look back</p><h2>The Process in Review: Our North Star</h2></div>
+  <span class="pill" style="position:absolute;left:47px;top:157px">The brief</span>
+  <div class="brief"><p>VCET needs to streamline workflows, get activity &amp; impact data regularly, and organize contacts &amp; relationships for Advantage. With over 15,000 contacts across LinkedIn, HubSpot, and MailChimp, plus a platform of resources and constant portfolio-company updates, VCET needs a dashboard to organize and mine information from these contacts and stats.</p>
+  <ul><li>15k contacts that need to be organized</li><li>Necessary KPIs from social media, podcast, and newsletter engagement</li><li>Ability to make connections for mentoring, capital intros, customers, hiring, etc. in one place and across the VCET team's networks</li></ul></div>
+  <div class="duo"><img class="av" src="img/p-nicole.webp" alt="Nicole"><img class="av" src="img/p-dave.webp" alt="David"></div>
+  <div class="board">
+    <div class="col"><img class="av" src="img/p-dave.webp" alt="David"><b>David</b><div class="q">If ... were true, we will<br>have succeeded.</div>
+      <div class="st">Burn 50% fewer calories trying to make connections through memory recall</div><div class="lab">Hopes</div>
+      <div class="st">Digital org gets built, <b>streamlined</b> and architected - enough! Insufficient and imperfect.</div><div class="lab">Fears</div>
+      <div class="st big">I'm not gonna clean out my own house in time</div></div>
+    <div class="col"><img class="av" src="img/p-nicole.webp" alt="Nicole"><b>Nicole</b><div class="q">If ... were true, we will<br>have succeeded.</div>
+      <div class="st">One place that has stats + meetings - More detailed than google cal but not more overwhelming</div><div class="lab">Hopes</div>
+      <div class="st big">50% less time (or calories) on digging into data</div><div class="lab">Fears</div>
+      <div class="st">Spending more time on the process than the work - implementing platforms in the past</div></div>
+  </div>
+  <div class="star"><p class="eb">Our north star</p>Dave burns 50% less calories looking for information.</div>
+</section>
+
+<!-- 7 PROTOTYPING -->
+<section class="s lbk" id="prototyping" data-sec="Look back" data-title="Prototyping">
+  <div class="hd"><p class="eb">Look back</p><h2>The Process in Review: Prototyping</h2></div>
+  <span class="pill" style="position:absolute;left:47px;top:157px">The discovery</span>
+  <span class="pill" style="position:absolute;left:703px;top:157px">The prototypes</span>
+  <div class="a"><img class="shot z big" src="img/pr-call.webp" alt="Discovery workshop on a video call, mapping a week at VCET in Miro">
+    <div class="sm"><img class="shot z" src="img/pr-week.webp" alt="A week at VCET, mapped on sticky notes"><img class="shot z" src="img/pr-map.webp" alt="Workflow map of sticky notes"></div></div>
+  <div class="b"><img class="shot z" src="img/pr-email.webp" alt="Early prototype: Your week at VCET email in Gmail"><img class="shot z" src="img/pr-feedback.webp" alt="Prototype feedback by email and text message"></div>
+</section>
+
+<!-- 7b BOARD MEETING (placeholder) -->
+<section class="s lbk" id="board-meeting" data-sec="Look back" data-title="The Board Meeting">
+  <div class="hd"><p class="eb">Look back</p><h2>The Process in Review: The Board Meeting</h2></div>
+  <span class="pill">The board meeting</span>
+  <div class="cols" style="grid-template-columns:1fr 1fr 1fr">
+    <div class="ph dash">Image or screenshot</div>
+    <div class="ph dash">Image or screenshot</div>
+    <div class="ph dash">Image or screenshot</div>
+  </div>
+  <div class="cap" style="grid-template-columns:1fr 1fr 1fr">
+    <div><h3>[Heading]</h3><ul><li>[Point]</li><li>[Point]</li></ul></div>
+    <div><h3>[Heading]</h3><ul><li>[Point]</li><li>[Point]</li></ul></div>
+    <div><h3>[Heading]</h3><ul><li>[Point]</li><li>[Point]</li></ul></div>
+  </div>
+</section>
+
+<!-- 8 DESIGNING -->
+<section class="s" id="designing" data-sec="Look back" data-title="Designing Sam">
+  <div class="hd"><p class="eb">Look back</p><h2>The Process in Review: Designing Sam</h2></div>
+  <span class="pill" style="position:absolute;left:47px;top:157px">Designing</span>
+  <img class="glow" src="img/sam-book.webp" alt="" aria-hidden="true">
+  <img class="shot z" src="img/d-homes.webp" alt="Implemented homepages, explored in Figma" style="left:212px;top:455px;width:362px;height:245px;object-position:center">
+  <img class="shot z" src="img/d-table.webp" alt="Research questions table" style="left:585px;top:212px;width:229px;height:130px">
+  <img class="shot z" src="img/d-hazel.webp" alt="Meeting page design: first meeting with a founder" style="left:585px;top:352px;width:229px;height:348px;object-fit:contain;background:#fff">
+  <img class="shot z" src="img/d-arch.webp" alt="Architecture: what runs inside VCET's Google org" style="left:826px;top:212px;width:290px;height:180px;object-fit:contain;background:#f6f6f6">
+  <img class="shot z" src="img/d-flows.webp" alt="Feature flows: Monday Brief, before a meeting, after a meeting" style="left:826px;top:400px;width:290px;height:300px;object-fit:contain;background:#f6f6f6">
+  <p class="hint" style="left:47px;bottom:30px">Click any image to enlarge</p>
+</section>
+
+<!-- 9 MONDAY BRIEF -->
+<section class="s lbk" id="lb-monday" data-sec="Look back" data-title="The Monday Brief">
+  <div class="hd"><p class="eb">Look back</p><h2>The Monday Brief</h2></div>
+  <span class="pill">Testing it in PAI</span>
+  <div class="cols" style="grid-template-columns:1fr 1fr 1fr">
+    <img class="shot z" src="img/m-v0.webp" alt="Monday Brief v0, October 26 to 30">
+    <img class="shot z" src="img/m-live.webp" alt="The live Monday Brief, December 14 to 18">
+    <img class="shot z" src="img/m-dash.webp" alt="The live Weekly Briefing dashboard">
+  </div>
+  <div class="cap" style="grid-template-columns:1fr 1fr 1fr">
+    <div><h3>Monday Brief v0</h3><ul><li>Testing the template</li><li>Trying out detection of all inbound types</li><li>Not fully connected to Gmail yet (no response times)</li></ul></div>
+    <div><h3>The Live Monday Brief</h3><ul><li>Relationship Activity, Inbound Inquiries, and Response Times</li><li>Reminders for Last Week’s notes</li><li>Look forward at This Week’s meetings</li><li>Team’s white space summary</li></ul></div>
+    <div><h3>The Live Dashboard</h3><ul><li>Tag Meetings Directly</li><li>Missing Meeting Notes &amp; Notes Entry</li><li>Sync to Hubspot</li><li>Portfolio news based on spreadsheet</li></ul></div>
+  </div>
+</section>
+
+<!-- 10 PRE-MEETING -->
+<section class="s lbk" id="lb-pre" data-sec="Look back" data-title="The Pre-Meeting Brief">
+  <div class="hd"><p class="eb">Look back</p><h2>The Pre-Meeting Brief</h2></div>
+  <span class="pill">Testing it in PAI</span>
+  <div class="cols" style="grid-template-columns:1fr 1fr 1fr">
+    <img class="shot z" src="img/r-v0.webp" alt="Pre-Meeting Brief v0, internal test">
+    <img class="shot z" src="img/r-v1.webp" alt="Pre-Meeting Brief v1, tested with VCET">
+    <img class="shot z" src="img/r-live.webp" alt="The live Pre-Meeting Brief">
+  </div>
+  <div class="cap" style="grid-template-columns:1fr 1fr 1fr">
+    <div><h3>Pre-Meeting Brief v0: Test Internal</h3><ul><li>Built a version that doesn’t allow agents to read <i>any</i> names or organizations</li><li>Sadly this yielded only “facts” that weren’t synthesized nor useful</li></ul></div>
+    <div><h3>Pre-Meeting Brief v1: Test with VCET</h3><ul><li>Version for collecting feedback from VCET</li><li>Tested internally for 2 weeks</li><li>Actively monitored with VCET for 3 weeks</li></ul></div>
+    <div><h3>The Live Pre-Meeting Brief</h3><ul><li>Shortened based on feedback</li><li>Iterated template that identifies differences in ongoing vs. new vs. first time in a while</li><li>Goes out for Advising and Portfolio meetings</li><li>Built-in feedback collection</li></ul></div>
+  </div>
+</section>
+
+<!-- 11 POST-MEETING -->
+<section class="s lbk" id="lb-post" data-sec="Look back" data-title="Post-Meeting Notes">
+  <div class="hd"><p class="eb">Look back</p><h2>Post-Meeting Notes</h2></div>
+  <span class="pill">Testing it in PAI</span>
+  <div class="cols" style="grid-template-columns:300px 1fr 230px;gap:30px">
+    <img class="shot z" src="img/o-v0.webp" alt="Post-Meeting Notes v0 email thread">
+    <img class="shot z" src="img/o-email.webp" alt="The live post-meeting email and reply" style="object-fit:contain;background:#fff">
+    <img class="shot z" src="img/o-notes.webp" alt="Notes as Sam filed them, with follow-ups">
+  </div>
+  <div class="cap" style="grid-template-columns:300px 1fr;gap:30px">
+    <div><h3>Post-Meeting Notes v0</h3><ul><li>Testing the template</li><li>Syncs with Sam, not Hubspot</li><li>Sam interpretation was long</li></ul></div>
+    <div><h3>The Live Post-Meeting Notes</h3><ul><li>Questions updated based on feedback</li><li>Cleaned up for legibility</li><li>Syncs to Sam and Hubspot</li><li>Looks for follow up items</li><li>Synthesized by Sam for future pre-meeting briefs</li></ul></div>
+  </div>
+</section>
+
+<!-- 12 ASK SAM -->
+<section class="s lbk" id="lb-ask" data-sec="Look back" data-title="Ask Sam">
+  <div class="hd"><p class="eb">Look back</p><h2>Ask Sam</h2></div>
+  <span class="pill">Testing it in PAI</span>
+  <div class="cols" style="grid-template-columns:1fr 1fr;gap:110px">
+    <img class="shot z" src="img/a-v0.webp" alt="Ask Sam v0 with the network graph" style="height:300px">
+    <img class="shot z" src="img/a-live.webp" alt="Ask Sam, live" style="height:300px">
+  </div>
+  <div class="cap" style="grid-template-columns:1fr 1fr;gap:110px;top:584px">
+    <div><h3>Ask Sam v0</h3><ul><li>Enriched and consolidated data with a network graph visual</li><li>Collected feedback: visually overwhelming, inaccurate warmth scoring</li></ul></div>
+    <div><h3>Ask Sam: Live</h3><ul><li>Benchmarked against Nicole’s Ask Sam questions</li><li>Separate Ask Sam vs. Network Graph experiences</li><li>Grabs follow-up suggestion searches from notes</li></ul></div>
+  </div>
+</section>
+
+<!-- 13 NUMBERS -->
+<section class="s" id="numbers" data-sec="Look back" data-title="The Making of Sam: 18 weeks">
+  <div class="hd"><p class="eb">By the numbers</p><h2>The Making of Sam: 18 weeks</h2></div>
+  <div class="stats">
+    <div class="stat"><p class="num" data-n="6" data-s=" weeks">6 weeks</p><p class="lab">Discovery + proof of concept (August 17 to September 25 board meeting)</p></div>
+    <div class="stat"><p class="num" data-n="12" data-s=" weeks">12 weeks</p><p class="lab">Build, to handover (September 28 to December 21)</p></div>
+    <div class="stat"><p class="num" data-n="16" data-s=" hrs">16 hrs</p><p class="lab">Collaboration hours, across 23 meetings</p></div>
+    <div class="stat"><p class="num" data-n="9">9</p><p class="lab">Prototypes in testing, before design</p></div>
+    <div class="stat"><p class="num" data-n="3">3</p><p class="lab">Integrations: Gmail, Google Calendar, HubSpot</p></div>
+    <div class="stat"><p class="num" data-n="8000" data-s="+">8,000+</p><p class="lab">Contacts brought together from HubSpot, email, LinkedIn</p></div>
+    <div class="stat"><p class="num" data-n="227">227</p><p class="lab">Tickets closed since September 23</p></div>
+    <div class="stat"><p class="num" data-n="31">31</p><p class="lab">Releases shipped to production (v0.1.31, November 30)</p></div>
+  </div>
+</section>
+
+<!-- 14 RIBBON -->
+<section class="s" id="ribbon" data-sec="Ribbon" data-title="Cut the ribbon">
+  <div class="pre">
+    <h2>Sam: VCET’s Digital Brain</h2>
+  </div>
+  <div class="band" aria-hidden="true"><i></i><i></i></div>
+  <svg class="bow" viewBox="0 0 110 104" aria-hidden="true"><path d="M55 40 C30 5 0 10 8 38 C14 58 40 52 55 46Z" fill="#d8402e"/><path d="M55 40 C80 5 110 10 102 38 C96 58 70 52 55 46Z" fill="#d8402e"/><path d="M50 46 L34 102 L46 96 L54 104 L56 48Z" fill="#b83223"/><path d="M60 46 L76 102 L64 96 L56 104 L54 48Z" fill="#c33826"/><circle cx="55" cy="42" r="11" fill="#f06a4f"/></svg>
+  <button class="btn cut" id="cut"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.1 8.1 20 20M8.1 15.9 20 4"/></svg>Cut the ribbon</button>
+  <div class="post">
+    <img src="img/sam-ribbon.webp" alt="Sam cutting a red ribbon above the open book">
+    <h2>Sam is live at VCET</h2>
+    <p>Dashboard, Monday Brief, Pre- and Post-Meeting are live, with a new version as of December 18.</p>
+    <p><b>Ask Sam</b> is released and handed over today as beta.</p>
+  </div>
+  <canvas id="confetti"></canvas>
+  <button class="again" id="again">Tie it back up</button>
+</section>
+
+<!-- 15 RETRO -->
+<section class="s" id="retro" data-sec="Look forward" data-title="Project Retrospective">
+  <div class="hd"><p class="eb">Look forward</p><h2>Project Retrospective</h2></div>
+  <div class="cols">
+    <div class="col" data-k="rose"><h3>Rose</h3><p class="sub">What went well</p><div class="list"></div>
+      <form><input id="in-rose" aria-label="Add a rose" placeholder="Add a rose, press Enter" autocomplete="off"><button>Add</button></form></div>
+    <div class="col" data-k="thorn"><h3>Thorn</h3><p class="sub">What was hard</p><div class="list"></div>
+      <form><input id="in-thorn" aria-label="Add a thorn" placeholder="Add a thorn, press Enter" autocomplete="off"><button>Add</button></form></div>
+    <div class="col" data-k="bud"><h3>Bud</h3><p class="sub">What we want to grow next</p><div class="list"></div>
+      <form><input id="in-bud" aria-label="Add a bud" placeholder="Add a bud, press Enter" autocomplete="off"><button>Add</button></form></div>
+  </div>
+  <div class="tools"><span>Notes stay in this browser only.</span><button id="rcopy">Copy all notes</button><button id="rclear">Clear board</button><span id="rmsg" aria-live="polite"></span></div>
+</section>
+
+<!-- 16 AGENTS -->
+<section class="s" id="agents" data-sec="Look forward" data-title="The Nature of Agents">
+  <div class="hd"><p class="eb">Look forward</p><h2>The Nature of Agents</h2></div>
+  <div class="vs">
+    <div><b>Regular software</b>Same input, same output, every time. When it breaks, it breaks loudly: an error page, a button that does nothing.</div>
+    <div><b>An agent like Sam</b>Reads, then makes a judgment call. When something slips, it usually doesn’t crash. It keeps sending, just a little worse, so someone has to watch the quality.</div>
+  </div>
+  <div class="tabs" role="tablist" id="atabs"></div>
+  <div class="panel" id="apanel" role="tabpanel"></div>
+</section>
+
+<!-- 17 SUPPORT -->
+<section class="s" id="support" data-sec="Look forward" data-title="60 Days of Support">
+  <div class="hd"><p class="eb">Look forward</p><h2>Maintenance of AI: 60 Days of Support</h2></div>
+  <img src="img/sam-teacher.webp" alt="Sam taking notes in front of a chalkboard">
+  <div class="note dash">Sam has to keep learning.<br>Pre-Meeting Briefs &amp; Ask Sam will need feedback and monitoring.</div>
+  <div class="list"><h3>Propel Support</h3><ul>
+    <li>Reliability incidents monitored and triaged within 48 hours</li><li>Weekly releases with bug fixes</li><li>4 review sessions for feedback collection</li><li>6 hours of change requests; to be triaged and sized individually</li></ul></div>
+</section>
+
+<!-- 18 HANDOVER -->
+<section class="s" id="handover" data-sec="Look forward" data-title="After the Ribbon Cutting">
+  <div class="hd"><p class="eb">Look forward</p><h2>After the Ribbon Cutting</h2></div>
+  <div class="cols">
+    <div class="c"><p class="t">OWNERSHIP</p><div class="b">Sam runs in VCET’s own Google, HubSpot and AI accounts at sam.vcet.co. Propel has the source code for maintenance.</div></div>
+    <div class="c"><p class="t">DOCS</p><div class="b">User guides, insights documents, and every working doc along the way.</div></div>
+    <div class="c"><p class="t">SUPPORT</p><div class="b">Propel provides 60 days of issues support and feedback collection.</div></div>
+    <div class="c"><p class="t">DATA</p><div class="b">Propel keeps the password vault until the end of the maintenance period. Propel removes all of its access to VCET’s data. Only VCET’s own Google databases hold it.</div></div>
+  </div>
+</section>
+
+<!-- 19 NUDGE -->
+<section class="s" id="nudge" data-sec="What's next" data-title="Follow up nudge">
+  <div class="hd"><p class="eb">What’s next</p><h2>Sam: The follow up nudge &amp; connection suggestion</h2></div>
+  <div class="stp" style="left:60px;top:220px"><div class="ava"><img class="av" src="img/p-nicole.webp" alt="Nicole"><span>A</span></div></div>
+  <p class="cap" style="left:60px;width:190px">Nicole meets with Anna for advising meeting</p>
+  <div class="frag">
+    <span class="arrow" style="left:248px">→</span>
+    <div class="stp" style="left:284px"><div class="em">Leave notes in any form. If it helps, consider these:<ul><li>What did you learn?</li><li>What’s the follow up?</li><li>What else matters for later?</li></ul>Reply to this email to add notes (synced to Sam and HubSpot). Your team can read these notes.</div>
+      <div class="em"><img class="av" src="img/p-nicole.webp" alt="" style="width:22px;height:22px"><div class="r">It was good. I need to send them our pitch deck recommendations and connections to marketing expertise in Maine area.<br><span style="font-size:9px;color:#666">Nicole Eaton · Director of Venture Platform</span></div></div></div>
+    <p class="cap" style="left:284px;width:260px">Nicole’s post meeting notes saved via email</p>
+  </div>
+  <div class="frag">
+    <span class="arrow" style="left:590px">→</span>
+    <div class="stp" style="left:632px"><div class="nt dash"><b>Noted:</b> Send pitch deck recommendations</div><div class="nt dash"><b>Noted:</b> Send connections to marketing expertise in Maine area</div></div>
+    <p class="cap" style="left:632px;width:200px">Follow ups detected</p>
+  </div>
+  <div class="frag">
+    <span class="arrow" style="left:840px">→</span>
+    <div class="stp" style="left:884px"><div class="mail"><div class="t">✉ RE:NOTES</div><h3>Nicole &amp; Anna: Follow-Ups</h3><p>I haven’t seen any follow up emails go out to Anna. Hope it didn’t drop from your list!</p><p style="margin:0">I grabbed some connections in marketing in Maine for you to review.</p><ul style="margin-top:4px"><li>Allan Cranston, Evo Digital</li><li>Soren Allister, Georgia Create</li><li>Nancy Wu, TL Direct</li></ul></div></div>
+    <p class="cap" style="left:936px;width:200px">3 days later</p>
+  </div>
+  <p class="hint">Press → to play each step</p>
+</section>
+
+<!-- 20 BEYOND THE NOTES -->
+<section class="s" id="next-beyond" data-sec="What's next" data-title="Beyond the notes">
+  <div class="hd"><p class="eb">What’s next</p><h2>Sam: Beyond the notes, news right when it matters</h2></div>
+
+  <div class="stp" style="left:56px">
+    <div class="ava"><img class="av" src="img/p-dave.webp" alt="Dave"><span>M</span></div>
+    <div class="ev"><div class="mono">Thu · 2:00 PM</div><b>Portfolio check-in</b>Dave × Maya Lindqvist, Tamarack Robotics</div>
+    <div class="old"><div class="mono">Dave’s note · Oct 3</div>“Not raising before summer.”</div>
+  </div>
+  <p class="cap" style="left:56px;width:196px">Dave has a check-in with Maya on Thursday. Last note: Oct 3.</p>
+
+  <div class="frag">
+    <span class="arrow" style="left:264px">→</span>
+    <div class="stp" style="left:296px">
+      <div class="src"><div class="mono">Podcast · Dec 9</div>Maya on <i>The Green Mountain Build</i>, ep. 41</div>
+      <div class="src"><div class="mono">News release · Dec 11</div>Tamarack pilot with Lakeshore Electric Co-op</div>
+      <div class="src"><div class="mono">LinkedIn · Dec 14</div>Tamarack hires a VP Sales</div>
+      <div class="src faint"><div class="mono">Event listing · Dec 2</div>Panelist, robotics meetup</div>
+      <div class="src faint"><div class="mono">LinkedIn · Dec 5</div>Reshared an article</div>
+    </div>
+    <p class="cap" style="left:296px;width:244px">Overnight, Sam looks beyond the notes: podcasts, news, new roles</p>
+  </div>
+
+  <div class="frag">
+    <span class="arrow" style="left:554px">→</span>
+    <div class="stp" style="left:586px">
+      <div class="nt dash"><b>Changed:</b> Raising a Series A in February. Oct 3 note said summer.</div>
+      <div class="nt dash"><b>New:</b> Lakeshore pilot and a VP Sales. Not in HubSpot yet.</div>
+      <div class="nt drop"><b>Dropped:</b> event listing and a reshare. Not news.</div>
+    </div>
+    <p class="cap" style="left:586px;width:216px">Checked against VCET’s notes and HubSpot. Only what’s new stays.</p>
+  </div>
+
+  <div class="frag">
+    <span class="arrow" style="left:816px">→</span>
+    <div class="stp" style="left:850px"><div class="mail">
+      <div class="t">✉ PRE-MEETING BRIEF · 1:50 PM</div>
+      <h3>Maya Lindqvist · Tamarack Robotics</h3>
+      <p class="sub">New since you last met</p>
+      <ul>
+        <li>Told a podcast they’re raising a Series A in February. Your Oct 3 note: not before summer.<span class="ci">PODCAST · DEC 9 · AT 23:40</span></li>
+        <li>Announced a pilot with Lakeshore Electric Co-op.<span class="ci">NEWS RELEASE · DEC 11</span></li>
+        <li>Hired a VP Sales, ex-Brightline Automation.<span class="ci">LINKEDIN · DEC 14</span></li>
+      </ul>
+      <div class="ask"><b>Worth asking:</b> Who’s leading in February, and is there room for VCET’s pro-rata?</div>
+    </div></div>
+    <p class="cap" style="left:850px;width:336px">10 minutes before, in the brief Dave already reads</p>
+  </div>
+
+  <p class="hint">Press → to play each step</p>
+</section>
+
+<!-- 21 PORTFOLIO INTELLIGENCE -->
+<section class="s" id="next-portfolio" data-sec="What's next" data-title="Portfolio intelligence centre">
+  <div class="hd"><p class="eb">What’s next</p><h2>Sam: The portfolio intelligence centre</h2></div>
+
+  <!-- 1. Today -->
+  <div class="stp" style="left:47px"><div class="feed">
+    <div class="top"><img class="av" src="img/p-dave.webp" alt=""><span class="mono">Portfolio news</span></div>
+    <div class="row"><span class="lg" style="background:#7aa35a">F</span><div><div class="h">Fernway Foods closes $2.1M seed</div><div class="src">VTDigger · Jan 7</div></div></div>
+    <div class="row"><span class="lg" style="background:#e8702a">K</span><div><div class="h">Kestrel Grid on “startups to watch” list</div><div class="src">Seven Days · Dec 16</div></div></div>
+    <div class="row"><span class="lg" style="background:#5a7fb0">L</span><div><div class="h">Lumen Ag demos at CES</div><div class="src">Press release · Jan 6</div></div></div>
+  </div></div>
+  <p class="cap" style="left:47px;width:232px">Today: headlines from the portfolio sheet. On paper, Kestrel looks fine.</p>
+
+  <!-- 2. Signals -->
+  <div class="frag">
+    <span class="arrow" style="left:291px">→</span>
+    <div class="stp" style="left:322px"><div class="sig">
+      <div class="co"><span class="lg" style="width:26px;height:26px;border-radius:6px;background:#e8702a;color:#fff;display:grid;place-items:center;font-weight:700;font-size:12px">K</span><b>Kestrel Grid</b></div>
+      <div class="row"><span class="mono">People</span><div>Head of Sales left<div class="src">LinkedIn · Jan 4</div></div></div>
+      <div class="row"><span class="mono">Hiring</span><div>Open roles 6 → 0<div class="src">Careers page · Jan 8</div></div></div>
+      <div class="row"><span class="mono">Market</span><div>Rival raised $40M<div class="src">Voltline · TechCrunch · Jan 6</div></div></div>
+      <div class="row"><span class="mono">Notes</span><div>“Runway into March”<div class="src">Dave’s notes · Nov 9</div></div></div>
+      <div class="row"><span class="mono">Quiet</span><div>No call in 9 weeks<div class="src">Gmail + Calendar · Jan 11</div></div></div>
+    </div></div>
+    <p class="cap" style="left:322px;width:252px">Sam reads the quiet signals too: people moves, hiring, rivals, your own notes</p>
+  </div>
+
+  <!-- 3. Sort -->
+  <div class="frag">
+    <span class="arrow" style="left:585px">→</span>
+    <div class="stp" style="left:616px">
+      <div class="bk call"><p class="mono" style="margin:0 0 6px">Needs a call · 1</p><b>Kestrel Grid</b><span>4 signals · 9 weeks quiet</span></div>
+      <div class="bk yay"><p class="mono" style="margin:0 0 6px">Celebrate · 1</p><b>Fernway Foods</b><span>Seed closed Jan 7</span></div>
+      <div class="bk calm"><p class="mono" style="margin:0 0 6px">Steady · 12</p><b>12 companies</b><span>Nothing worth your time this week</span></div>
+    </div>
+    <p class="cap" style="left:616px;width:214px">Sam sorts the portfolio: who needs help, who to celebrate</p>
+  </div>
+
+  <!-- 4. Payoff -->
+  <div class="frag">
+    <span class="arrow" style="left:841px">→</span>
+    <div class="stp" style="left:874px"><div class="mail">
+      <div class="t">✉ MONDAY BRIEF · PORTFOLIO</div>
+      <h3>Kestrel Grid: call Priya before Thursday’s board meeting</h3>
+      <p>Since your last call (Nov 9, 9 weeks ago):</p>
+      <ul>
+        <li>Head of Sales left <i>LinkedIn, Jan 4</i></li>
+        <li>Open roles 6 → 0 <i>careers page, Jan 8</i></li>
+        <li>Rival Voltline raised $40M <i>TechCrunch, Jan 6</i></li>
+        <li>Your note: “runway into March” <i>Nov 9</i></li>
+      </ul>
+      <p><b>For the board:</b> runway plan, sales hire.</p>
+      <div class="acts"><span class="p">Draft check-in</span><span class="g">Add to board prep</span></div>
+      <div class="yay"><img class="av" src="img/p-nicole.webp" alt=""><div><b>Celebrate:</b> Fernway Foods closed a $2.1M seed <i style="font-style:normal;color:var(--mute)">VTDigger, Jan 7</i>. Nicole: post draft ready to review.</div></div>
+    </div></div>
+    <p class="cap" style="left:874px;width:322px">Monday Brief: Dave calls Priya before Thursday’s board meeting</p>
+  </div>
+
+  <p class="hint">Press → to play each step</p>
+</section>
+
+<!-- 22 LAYERED SOURCES -->
+<section class="s" id="next-layers" data-sec="What's next" data-title="Network layered with marketing">
+  <div class="hd"><p class="eb">What’s next</p><h2>Sam: Your next members are already in the network</h2></div>
+
+  <!-- 1 · today -->
+  <div class="stp ct s1" style="left:47px">
+    <div class="who"><span class="ini">CB</span><div><div class="nm">Callum Bexley</div><div class="rl">Founder, Silverbell Robotics · Burlington</div></div></div>
+    <p class="mono lab">What Sam knows today</p>
+    <div class="src"><span class="mono">HubSpot</span><div>In CRM since 2023</div></div>
+    <div class="src"><span class="mono">Gmail</span><div>Last email to Dave, Mar 4</div></div>
+    <div class="src"><span class="mono">LinkedIn</span><div>Robotics founder, 2nd raise</div></div>
+    <div class="gap"><div>Reads our newsletter?<span>?</span></div><div>Comes to our events?<span>?</span></div><div>A VCET member?<span>?</span></div></div>
+  </div>
+  <p class="cap" style="left:47px;width:240px">Today: Sam knows <b>who</b> Callum is, not <b>how close</b> he is to VCET</p>
+
+  <!-- 2 · layers stack on -->
+  <div class="frag">
+    <span class="arrow" style="left:297px">→</span>
+    <div class="stp s2" style="left:330px">
+      <div class="ct base"><div class="who"><span class="ini">CB</span><div><div class="nm">Callum Bexley</div><div class="rl">HubSpot · Gmail · LinkedIn</div></div></div></div>
+      <div class="ly mc"><span class="mono">+ MailChimp</span><b>Opened 11 of last 12 newsletters</b><span>Last opened Dec 16</span></div>
+      <div class="ly lu"><span class="mono">+ Luma</span><b>Came to 4 VCET events</b><span>Last: Demo Night, Dec 4</span></div>
+      <div class="ly ms"><span class="mono">+ Member sheet</span><b>Not a member</b><span>Never on the list</span></div>
+    </div>
+    <p class="cap" style="left:330px;width:270px">Sam layers on MailChimp, Luma &amp; the member sheet. Every fact has a receipt.</p>
+  </div>
+
+  <!-- 3 · Nicole asks -->
+  <div class="frag">
+    <span class="arrow" style="left:609px">→</span>
+    <div class="stp s3" style="left:642px">
+      <div class="me"><img class="av" src="img/p-nicole.webp" alt="Nicole"><div><b>Nicole</b>Planning the January membership push</div></div>
+      <div class="ct ask"><span class="mono">Ask Sam</span><div class="q">Who in Burlington reads every newsletter and shows up to events, but isn’t a member?</div></div>
+    </div>
+    <p class="cap" style="left:642px;width:232px">Nicole asks Ask Sam, in plain words</p>
+  </div>
+
+  <!-- 4 · payoff -->
+  <div class="frag">
+    <span class="arrow" style="left:882px">→</span>
+    <div class="stp ct s4" style="left:916px">
+      <span class="mono">Ask Sam · 14 matches · top 3</span>
+      <h3>Engaged non-members</h3>
+      <div class="row"><b>Callum Bexley</b><i>Silverbell Robotics</i><em>11/12 opens · 4 events · non-member</em></div>
+      <div class="row"><b>Odalys Fenwick</b><i>Graywick Analytics</i><em>12/12 opens · 3 events · lapsed ’25</em></div>
+      <div class="row"><b>Ansel Pellam</b><i>Ferroline Materials</i><em>9/12 opens · 3 events · non-member</em></div>
+      <div class="sug">Want a membership note drafted for each? Nothing sends without you.</div>
+      <p class="mono rc">MailChimp · Luma · Member sheet · as of Dec 18</p>
+    </div>
+    <p class="cap" style="left:916px;width:279px">A membership pipeline Nicole <b>didn’t have to build</b></p>
+  </div>
+
+  <p class="hint">Press → to play each step</p>
+</section>
+
+<!-- 23 ALWAYS UP TO DATE -->
+<section class="s" id="next-pipeline" data-sec="What's next" data-title="Always up to date">
+  <div class="hd"><p class="eb">What’s next</p><h2>Sam: The network that keeps itself up to date</h2></div>
+
+  <!-- 1 · new data arrives -->
+  <p class="lab" style="left:47px">1 · New data arrives</p>
+  <div class="stp" style="left:47px;width:236px">
+    <div class="card">
+      <p class="t">✉ Dave’s inbox · Dec 14</p>
+      <div class="who"><span class="ini">JR</span><div><b>Jonah Reyes</b><span class="addr new">jonah@lumengrid.io</span></div></div>
+      <p class="subj">New gig, let’s catch up</p>
+      Hi Dave, I started at Lumen Grid last month. Coffee Thursday?
+      <div class="sig">Jonah Reyes · VP Engineering<br>802-555-0147</div>
+    </div>
+    <div class="card li"><i>in</i><div><b style="color:#222">Jonah Reyes</b> started a new position: VP Engineering at Lumen Grid<br><span class="mute">LinkedIn · Nov 3</span></div></div>
+  </div>
+  <p class="cap" style="left:47px;width:236px">A founder Dave knows writes from a new job. Nobody updates HubSpot.</p>
+
+  <!-- 2 · matched -->
+  <div class="frag">
+    <span class="arrow" style="left:290px">→</span>
+    <p class="lab" style="left:319px">2 · Matched</p>
+    <div class="stp" style="left:319px;width:250px">
+      <div class="card">
+        <p class="t">New address · who is this?</p>
+        <div class="ex"><span class="addr new">jonah@lumengrid.io</span></div>
+        <div class="down">↓ same person as</div>
+        <div class="ex who"><span class="ini">JR</span><div><b>Jonah Reyes</b><span class="mute">In HubSpot since 2021</span></div></div>
+        <ul class="ev">
+          <li>Same name</li>
+          <li>Same mobile in signature</li>
+          <li>LinkedIn: moved to Lumen Grid, Nov 3</li>
+          <li>Old address bouncing since Nov 6</li>
+        </ul>
+        <div class="ok">Linked to existing contact. No duplicate.</div>
+      </div>
+    </div>
+    <p class="cap" style="left:319px;width:250px">Sam links the new address to the Jonah already in the book.</p>
+  </div>
+
+  <!-- 3 · enriched -->
+  <div class="frag">
+    <span class="arrow" style="left:576px">→</span>
+    <p class="lab" style="left:605px">3 · Enriched, with receipts</p>
+    <div class="stp" style="left:605px;width:266px">
+      <div class="card">
+        <p class="t">Jonah Reyes · contact updated</p>
+        <div class="row"><div class="k">Role</div><s>CTO, Brightwater Robotics</s><div class="nv">VP Engineering, Lumen Grid</div><span class="rc">LinkedIn · Nov 3</span></div>
+        <div class="row"><div class="k">Email</div><div class="nv">+ jonah@lumengrid.io</div><span class="rc">Gmail · Dec 14</span> <span class="mute">old one kept</span></div>
+        <div class="sync">✓ Synced to HubSpot</div>
+      </div>
+      <div class="flag dash"><b>1 to check:</b> a “J. Reyes” signed up from jreyes.vt@gmail.com. Same Jonah?
+        <div class="btns"><span>Yes, link</span><span>No, keep separate</span></div></div>
+    </div>
+    <p class="cap" style="left:605px;width:266px">Every change cites its source. Not sure? Sam asks. One click.</p>
+  </div>
+
+  <!-- 4 · network refreshed -->
+  <div class="frag">
+    <span class="arrow" style="left:878px">→</span>
+    <p class="lab" style="left:907px">4 · Network refreshed</p>
+    <div class="stp" style="left:907px;width:286px">
+      <div class="card brief">
+        <p class="t">✉ Pre-meeting brief · Thu 9:00</p>
+        <h3>Coffee with Jonah Reyes</h3>
+        <p>Now VP Engineering at Lumen Grid <span class="src">(LinkedIn, Nov 3)</span>. Was CTO at Brightwater Robotics for 4 years.</p>
+        <p>Last spoke Mar 12: wanted intros for grid-storage pilots <span class="src">(HubSpot note)</span>.</p>
+      </div>
+      <div class="wk"><img class="av" src="img/p-dave.webp" alt="Dave"><div><b>Sam tidied 142 contacts this week</b>97 roles updated · 31 new emails linked · 14 duplicates avoided · 3 waiting for you</div></div>
+    </div>
+    <p class="cap" style="left:907px;width:286px">Dave walks in with the current story. No one did data entry.</p>
+  </div>
+
+  <p class="hint">Press → to play each step</p>
+</section>
+
+<!-- THANK YOU -->
+<section class="s" id="thanks" data-sec="Thank you" data-title="Thank you, Dave &amp; Nicole">
+  <div class="duo"><img class="av" src="img/p-dave.webp" alt="Dave"><img class="av" src="img/p-nicole.webp" alt="Nicole"></div>
+  <p class="eb" style="margin:0">With gratitude</p>
+  <h2>Thank you, Dave &amp; Nicole</h2>
+  <p class="l">For 23 meetings, every round of feedback, and trusting us with VCET’s network.</p>
+  <p class="l">Sam is better because you told us what wasn’t working.</p>
+  <p class="sig">The Propel team</p>
+</section>
+
+<!-- 24 LINKS -->
+<section class="s" id="links" data-sec="Links" data-title="Appendix & Links">
+  <div class="hd"><p class="eb">Appendix</p><h2>Appendix &amp; Links</h2></div>
+  <div class="list">
+    <a class="big" href="https://docs.google.com/document/d/1zofsflQgSqonStFiSgKmpTtK_gZoXvC1K6cS0mstBNQ/edit?usp=sharing" target="_blank" rel="noopener"><svg width="56" height="56" viewBox="0 0 40 40" fill="none" stroke="#c9531f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4h14l8 8v24H10z"/><path d="M24 4v8h8"/><path d="M15 20h12M15 26h12M15 32h7"/></svg>Step by Step User Guide ↗</a>
+    <a class="sm" href="https://drive.google.com/drive/folders/11xqCxvn9MDi8pV0B2oRPXonZKUvKlVmz?usp=drive_link" target="_blank" rel="noopener"><svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="#857c75" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11l3 4h18v20H4z"/></svg>Shared Google Drive: Deliverables</a>
+    <a class="sm" href="https://app.notion.com/p/Project-HQ-VCET-Digital-Brain-SAM-4646a6e5593e82ceb41e01d82ca8419f?source=copy_link" target="_blank" rel="noopener"><svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="#857c75" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="4" width="24" height="32" rx="3"/><path d="M14 4v32M19 12h8M19 18h8"/></svg>Notion HQ: Working Documents</a>
+    <a class="sm" href="https://sam.vcet.co" target="_blank" rel="noopener"><svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="#857c75" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="20" cy="20" r="15"/><path d="M5 20h30M20 5c5 5 5 25 0 30M20 5c-5 5-5 25 0 30"/></svg>Sam: sam.vcet.co</a>
+  </div>
+  <img class="end" src="img/sam-book.webp" alt="" aria-hidden="true">
+</section>
+
+<div id="bar"><i></i></div>
+<div id="nav"><button id="prev" aria-label="Previous">‹</button><span id="count"></span><button id="next" aria-label="Next">›</button><button id="menu" aria-label="All slides">☰</button><button id="fs" aria-label="Full screen">⤢</button></div>
+</div></div>
+<div id="intro" aria-hidden="true"><video src="img/sam-intro.mp4" playsinline preload="auto"></video><button id="skip" tabindex="-1">Skip ›</button></div>
+
+<div class="ov" id="lb" role="dialog" aria-label="Enlarged image"><button class="x" aria-label="Close">✕</button><div><img alt=""><p></p></div></div>
+<div class="ov" id="fd" role="dialog" aria-label="Feature details"><div class="box"><button class="x" aria-label="Close">✕</button><div class="media"></div><div class="txt"></div></div></div>
+<div class="ov" id="ov-list" role="dialog" aria-label="All slides"><div class="box"><button class="x" aria-label="Close">✕</button><h2>All slides</h2><div class="grid"></div>
+  <p class="keys"><kbd>←</kbd> <kbd>→</kbd> or <kbd>Space</kbd> to move · <kbd>F</kbd> full screen · <kbd>G</kbd> this list · <kbd>Esc</kbd> close</p></div></div>
+
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const stage=$('#stage'), S=$$('section.s');
+let idx=0;
+
+/* scale stage to window */
+const fit=()=>{const k=Math.min(innerWidth/1280,innerHeight/832);stage.style.transform=`translate(-50%,-50%) scale(${k})`};
+addEventListener('resize',fit);fit();
+
+/* section tabs */
+const secs=[...new Set(S.map(s=>s.dataset.sec))];
+$('#tabs').innerHTML=secs.map(n=>`<button data-sec="${n}">${n}</button>`).join('');
+$$('#tabs button').forEach(b=>b.onclick=()=>go(S.findIndex(s=>s.dataset.sec===b.dataset.sec)));
+
+/* overview list */
+$('#ov-list .grid').innerHTML=secs.map(n=>`<div><h4>${n}</h4>${S.map((s,i)=>s.dataset.sec===n?`<button class="it" data-i="${i}">${i+1}. ${s.dataset.title}</button>`:'').join('')}</div>`).join('');
+$$('#ov-list .it').forEach(b=>b.onclick=()=>{close();go(+b.dataset.i)});
+
+function go(i,fromHash){
+  i=Math.max(0,Math.min(S.length-1,i));
+  const prev=S[idx];
+  if(prev&&prev!==S[i]) leave(prev);
+  const back=i<idx; idx=i;
+  S.forEach((s,j)=>s.classList.toggle('on',j===i));
+  const cur=S[i];
+  $$('.frag',cur).forEach(f=>f.classList.toggle('on',back));
+  $('#count').textContent=`${i+1} / ${S.length}`;
+  $('#bar i').style.width=(i/(S.length-1)*100)+'%';
+  $$('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.sec===cur.dataset.sec));
+  $$('#ov-list .it').forEach(b=>b.classList.toggle('cur',+b.dataset.i===i));
+  if(!fromHash&&location.hash!=='#'+cur.id) history.replaceState(null,'','#'+cur.id);
+  enter(cur);
+}
+function next(){if(S[idx].id==='start'&&!introDone){playIntro();return}const f=$$('.frag:not(.on)',S[idx]);if(f.length)f[0].classList.add('on');else go(idx+1)}
+function prev(){const f=$$('.frag.on',S[idx]);if(f.length)f[f.length-1].classList.remove('on');else go(idx-1)}
+$('#next').onclick=next;$('#prev').onclick=prev;
+$$('[data-go=next]').forEach(b=>b.onclick=next);
+
+/* Let's Go: play the intro animation once per page load, then land on Features */
+const intro=$('#intro'), iv=$('#intro video');
+let introDone=false, introOn=false;
+function endIntro(){if(!introOn)return;introOn=false;go(S.findIndex(s=>s.id==='features'));intro.classList.remove('on');setTimeout(()=>iv.pause(),700)}
+function playIntro(){
+  if(introDone||matchMedia('(prefers-reduced-motion: reduce)').matches){introDone=true;next();return}
+  introDone=introOn=true;intro.classList.add('on');iv.currentTime=0;
+  iv.play().catch(()=>{iv.muted=true;iv.play().catch(endIntro)});
+}
+iv.onended=endIntro;iv.onerror=endIntro;$('#skip').onclick=endIntro;
+$('#letsgo').onclick=playIntro;
+
+/* hash */
+const fromHash=()=>{const i=S.findIndex(s=>'#'+s.id===location.hash);go(i<0?0:i,true)};
+addEventListener('hashchange',fromHash);
+
+/* overlays */
+const open=id=>$('#'+id).classList.add('on');
+function close(){$$('.ov.on').forEach(o=>o.classList.remove('on'))}
+$$('.ov').forEach(o=>{o.addEventListener('click',e=>{if(e.target===o||e.target.closest('.x'))o.classList.remove('on')})});
+$('#menu').onclick=()=>open('ov-list');
+$('#fs').onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}};
+
+/* lightbox */
+function zoom(img){$('#lb img').src=img.src;$('#lb img').alt=img.alt;$('#lb p').textContent=img.alt;open('lb')}
+document.addEventListener('click',e=>{const z=e.target.closest('img.z');if(z)zoom(z)});
+
+/* keys */
+addEventListener('keydown',e=>{
+  if(introOn){if(['ArrowRight','PageDown',' ','Enter','Escape'].includes(e.key)){e.preventDefault();endIntro()}return}
+  if(e.target.matches('input,textarea'))return;
+  const anyOv=$('.ov.on');
+  if(e.key==='Escape'){if(anyOv)close();else tcAll(false);return}
+  if(anyOv&&e.key!=='g')return;
+  if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();next()}
+  else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();prev()}
+  else if(e.key==='Home')go(0);else if(e.key==='End')go(S.length-1);
+  else if(e.key==='f')$('#fs').click();
+  else if(e.key==='g'){anyOv?close():open('ov-list')}
+});
+
+/* feature tiles + detail */
+const F=[
+ {t:'Email: Monday Brief',img:'f-monday',b:['<b>Monday brief (06:00):</b> start the week knowing who you meet and what is open.','<b>Home:</b> see your calendar, follow-ups, portfolio news and brief history in one place.']},
+ {t:'Email: Pre-Meeting Brief',img:'f-pre',b:['<b>Pre-meeting email (10 minutes before):</b> walk in knowing who the guests are and your history with them.','<b>Meeting page:</b> find the same brief again later.','Goes out for Advising and Portfolio meetings, with built-in feedback.']},
+ {t:'Email: Post-Meeting Follow Up',img:'f-post',b:['<b>Post-meeting notes by email reply:</b> capture a meeting in seconds, from your inbox.','<b>Notes saved to HubSpot:</b> keep your CRM current without typing it in.','<b>Follow-up detection:</b> Sam surfaces follow-ups for future reminders.']},
+ {t:'Ask Sam',img:'f-ask',b:['<b>Ask Sam (keyword search):</b> find the right person by place, role or topic.','<b>Rolodex:</b> browse the contacts Sam has brought together in one place.','Released and handed over Monday as beta.']},
+ {t:'Dashboard & Notes Manager',img:'f-dash',b:['<b>Tag meetings</b> directly on the dashboard.','<b>Missing meeting notes:</b> see what still needs notes and add them there.','<b>Sync to HubSpot</b> and see the week’s external meetings at a glance.']},
+ {t:'Portfolio Newsfeed',img:null,b:['<b>Portfolio news on Home,</b> drawn from the portfolio spreadsheet.','Next: evolves into a portfolio intelligence centre.']}
+];
+$('#ftiles').innerHTML=F.map((f,i)=>`<button class="tile" data-f="${i}"><div class="th${f.img?'':' np'}">${f.img?`<img src="img/${f.img}.webp" alt="">`:`<div><p class="eb" style="font-size:10px;margin:0 0 4px;color:var(--acc2)">Portfolio news</p><div class="sk" style="width:70%"></div><div class="sk" style="width:90%"></div><div class="sk" style="width:55%"></div><div class="sk" style="width:80%;margin-top:6px"></div><div class="sk" style="width:60%"></div></div>`}</div><span>${f.t}</span></button>`).join('');
+$$('#ftiles .tile').forEach(b=>b.onclick=()=>{
+  const f=F[b.dataset.f];
+  $('#fd .media').innerHTML=f.img?`<img src="img/${f.img}.webp" alt="${f.t}" class="zz">`:`<div style="background:#fff;border-radius:8px;padding:28px;display:flex;flex-direction:column;gap:12px"><p class="eb" style="color:var(--acc2);margin:0">Portfolio news</p>${[70,90,55,80,65,85].map(w=>`<div class="sk" style="width:${w}%;height:10px"></div>`).join('')}</div>`;
+  $('#fd .txt').innerHTML=`<p class="eb">Product features</p><h2>${f.t}</h2><ul>${f.b.map(x=>`<li>${x}</li>`).join('')}</ul><div class="row"><a class="btn" href="https://sam.vcet.co" target="_blank" rel="noopener">Show it live in Sam ↗</a><button class="btn ghost" data-fn="${(+b.dataset.f+1)%F.length}">Next feature →</button></div>`;
+  open('fd');
+  const z=$('#fd .media img');if(z)z.onclick=()=>{close();zoom(z)};
+  $('#fd [data-fn]').onclick=e=>$$('#ftiles .tile')[e.target.dataset.fn].click();
+});
+
+/* tech cards */
+const tcs=$$('#tech .tc');
+function tc(i,on){tcs[i].classList.toggle('on',on);$$(`#tech [data-tc="${i}"]`).forEach(b=>b.classList.toggle('on',on))}
+function tcAll(on){tcs.forEach((_,i)=>tc(i,on))}
+$$('#tech [data-tc]').forEach(b=>b.onclick=()=>tc(+b.dataset.tc,!tcs[+b.dataset.tc].classList.contains('on')));
+$$('#tech [data-tcx]').forEach((b,i)=>b.onclick=()=>tc(i,false));
+$('#tcall').onclick=()=>{const all=tcs.every(t=>t.classList.contains('on'));tcAll(!all);$('#tcall').textContent=all?'Open all three':'Close all'};
+
+/* agents */
+const A=[
+ {n:'Drift',s:'The same instructions slowly give different answers.',w:'Like a new hire who picks up habits over months. The model underneath gets updated, the contacts and notes keep growing, and answers shift a little at a time.',sy:'Briefs get longer or vaguer. The tone changes. A section that used to be there goes missing. Ask Sam answers start to feel “off”.',fx:'Re-run a fixed set of past meetings and questions, compare against the good versions, then tune the instructions or pin the model version.',tl:'Spotted in feedback within 1–2 weeks; tuned in the next weekly release'},
+ {n:'Broken connections',s:'Sam keeps working, with less to read.',w:'Sam only knows what its sources tell it. When a door quietly closes (an expired Google sign-in, a renamed HubSpot field) Sam doesn’t stop. It just knows less.',sy:'“No notes on file” when there are notes. Meetings missing from the Monday Brief. Notes that don’t land in HubSpot.',fx:'Reconnect the account or update the field mapping. Failed runs already alert Propel, which catches most of these first.',tl:'Same day to 2 days'},
+ {n:'Confident mistakes',s:'A wrong guess, said as calmly as a right one.',w:'Agents fill gaps with their best guess. Usually right, sometimes wrong, and always said in the same confident voice.',sy:'Two people with the same name treated as one. A stale job title. A follow-up that misread the note.',fx:'Every line cites the record it came from, and code checks it before sending. Flag it with the feedback button; we fix the record or the matching rule.',tl:'Triaged within 48 hours; fix ships in the weekly release'}
+];
+let ai=0;
+$('#atabs').innerHTML=A.map((a,i)=>`<button role="tab" data-a="${i}"><span class="n">0${i+1}</span><h3>${a.n}</h3><p>${a.s}</p></button>`).join('');
+function agent(i){ai=i;$$('#atabs button').forEach((b,j)=>{b.classList.toggle('on',j===i);b.setAttribute('aria-selected',j===i)});const a=A[i];
+  $('#apanel').innerHTML=`<div><b>In plain words</b>${a.w}</div><div><b>What you’d notice</b>${a.sy}</div><div><b>How it gets fixed</b>${a.fx}</div><div><b>Typical timeline</b><span class="tl">${a.tl}</span></div>`}
+$$('#atabs button').forEach(b=>b.onclick=()=>agent(+b.dataset.a));agent(0);
+
+/* numbers count-up */
+function count(){$$('#numbers .num[data-n]').forEach(el=>{const n=+el.dataset.n,s=el.dataset.s||'';if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const t0=performance.now();
+  const step=t=>{const p=Math.min(1,(t-t0)/1100),v=Math.round(n*(1-Math.pow(1-p,3)));el.textContent=v.toLocaleString('en-US')+s;if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)})}
+
+/* ribbon + confetti */
+const cv=$('#confetti'),cx=cv.getContext('2d');let parts=[],raf=0;
+function burst(){cv.width=1242;cv.height=765;const cols=['#e8702a','#f06a4f','#f7c948','#9fd8b0','#f3a6c8','#8fc3f0'];
+  parts=Array.from({length:180},()=>({x:621+(Math.random()-.5)*120,y:440,vx:(Math.random()-.5)*16,vy:-Math.random()*16-4,r:Math.random()*Math.PI,vr:(Math.random()-.5)*.3,w:6+Math.random()*7,h:4+Math.random()*5,c:cols[Math.random()*cols.length|0]}));
+  cancelAnimationFrame(raf);const loop=()=>{cx.clearRect(0,0,1242,765);let alive=0;for(const p of parts){p.vy+=.38;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;if(p.y<800){alive++;cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;cx.fillRect(-p.w/2,-p.h/2,p.w,p.h);cx.restore()}}if(alive)raf=requestAnimationFrame(loop)};loop()}
+$('#cut').onclick=()=>{$('#ribbon').classList.add('done');if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setTimeout(burst,250)};
+$('#again').onclick=()=>{$('#ribbon').classList.remove('done');cx.clearRect(0,0,1242,765)};
+
+/* retro board */
+let R={rose:[],thorn:[],bud:[]};
+try{const s=JSON.parse(localStorage.getItem('sam-rtb')||'null');if(s)R=Object.assign(R,s)}catch(e){}
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function saveR(){try{localStorage.setItem('sam-rtb',JSON.stringify(R))}catch(e){}}
+function drawR(){$$('#retro .col').forEach(c=>{const k=c.dataset.k;$('.list',c).innerHTML=R[k].map((t,i)=>`<div class="note">${esc(t)}<button aria-label="Remove" data-i="${i}">×</button></div>`).join('');
+  $$('.note button',c).forEach(b=>b.onclick=()=>{R[k].splice(+b.dataset.i,1);saveR();drawR()})})}
+$$('#retro form').forEach(f=>f.onsubmit=e=>{e.preventDefault();const inp=$('input',f),v=inp.value.trim();if(!v)return;R[f.parentNode.dataset.k].push(v);inp.value='';saveR();drawR();const l=$('.list',f.parentNode);l.scrollTop=l.scrollHeight});
+$('#rcopy').onclick=async()=>{const txt=['rose','thorn','bud'].map(k=>k[0].toUpperCase()+k.slice(1)+'\n'+R[k].map(t=>'- '+t).join('\n')).join('\n\n');try{await navigator.clipboard.writeText(txt);$('#rmsg').textContent='Copied.'}catch(e){$('#rmsg').textContent='Copy was blocked here.'}setTimeout(()=>$('#rmsg').textContent='',2500)};
+let clr=0;$('#rclear').onclick=()=>{if(!clr){clr=1;$('#rclear').textContent='Click again to clear';setTimeout(()=>{clr=0;$('#rclear').textContent='Clear board'},2500);return}R={rose:[],thorn:[],bud:[]};saveR();drawR();clr=0;$('#rclear').textContent='Clear board'};
+drawR();
+
+/* enter/leave hooks */
+function enter(s){if(s.id==='numbers')count()}
+function leave(s){if(s.id==='tech'){tcAll(false);$('#tcall').textContent='Open all three'}}
+
+fromHash();
+}
+</script>
+</body>
+</html>
