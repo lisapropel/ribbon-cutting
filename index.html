@@ -133,6 +133,32 @@ kbd{font:600 11px "JetBrains Mono",monospace;border:1px solid var(--line);border
 #tech .all{position:absolute;right:250px;bottom:24px}
 
 .av{border-radius:50%;object-fit:cover;flex:none;background:#eee}
+#enrich .col{position:absolute;top:150px;bottom:66px;border:1px solid var(--line);border-radius:12px;background:#fff;display:flex;flex-direction:column;overflow:hidden}
+#enrich .before{left:47px;width:360px;background:#fbfaf8}
+#enrich .after{left:560px;right:47px;background:linear-gradient(180deg,#fff,var(--peach) 140%)}
+#enrich .top{display:flex;align-items:center;gap:12px;padding:18px 22px 14px;border-bottom:1px solid var(--line)}
+#enrich .top img{width:30px;height:30px;object-fit:contain}
+#enrich .top .mono{font:600 11px/1 "JetBrains Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+#enrich .after .top .mono{color:var(--acc2)}
+#enrich .top h3{margin:4px 0 0;font-size:20px;font-weight:500}
+#enrich .top .n{margin-left:auto;text-align:right;font:300 40px/1 "Nunito Sans";color:var(--ink)}
+#enrich .after .top .n{color:var(--acc)}
+#enrich .top .n small{display:block;font:500 10px/1 "JetBrains Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin-top:4px}
+#enrich .fields{list-style:none;margin:0;padding:10px 22px 18px}
+#enrich .before .fields li{display:flex;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px dashed var(--line);font-size:17px}
+#enrich .before .fields li:last-child{border-bottom:0}
+#enrich .before .fields code{font:500 13px/1.3 "JetBrains Mono",monospace;color:var(--mute)}
+#enrich .before .note{margin:auto 22px 20px;font-size:14px;line-height:1.45;color:var(--ink2)}
+#enrich .scroll{flex:1;overflow-y:auto;position:relative;scrollbar-width:thin;-webkit-mask:linear-gradient(180deg,transparent 0,#000 24px,#000 calc(100% - 40px),transparent)}
+#enrich .grp{padding:14px 22px 6px}
+#enrich .grp h4{margin:0 0 8px;font:600 10.5px/1 "JetBrains Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--acc2);display:flex;gap:8px}
+#enrich .grp h4 span{color:var(--mute);font-weight:500}
+#enrich .grp ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+#enrich .grp li{font:500 12.5px/1 "JetBrains Mono",monospace;padding:7px 9px;border-radius:6px;background:#fff;border:1px solid var(--line);color:var(--ink)}
+#enrich .grp li.in{background:#f3f1ee;color:var(--mute)}
+#enrich .arrow{position:absolute;left:407px;width:153px;top:330px;text-align:center;color:var(--acc);font:600 10.5px/1.3 "JetBrains Mono",monospace;letter-spacing:.12em;text-transform:uppercase}
+#enrich .arrow svg{display:block;margin:8px auto 0}
+#enrich .hint{left:560px;bottom:28px}
 #faves .qs{position:absolute;left:47px;right:120px;top:168px;display:flex;flex-direction:column}
 #faves .q{display:grid;grid-template-columns:236px minmax(0,1fr);gap:32px;align-items:center;padding:26px 0;border-top:1px solid var(--line)}
 #faves .q:first-child{border-top:0;padding-top:8px}
@@ -591,6 +617,29 @@ kbd{font:600 11px "JetBrains Mono",monospace;border:1px solid var(--line);border
     <h3>Iteration Built in</h3><p>Runs are logged with model, time and tokens, and failures alert Propel</p><p>Feedback for Pre-Meeting brief and Ask Sam built into the system</p></div>
   <p class="hint">Click each layer to open it</p>
   <button class="btn ghost all" id="tcall">Open all three</button>
+</section>
+
+<!-- 3b DATA ENRICHMENT -->
+<section class="s" id="enrich" data-sec="Features" data-title="The Data Enrichment">
+  <div class="hd"><p class="eb">Product architecture</p><h2>The Data Enrichment</h2></div>
+  <div class="col before">
+    <div class="top"><img src="img/i-linkedin.webp" alt=""><div><div class="mono">Before</div><h3>LinkedIn export</h3></div><div class="n">6<small>fields</small></div></div>
+    <ul class="fields">
+      <li>First name<code>first_name</code></li>
+      <li>Last name<code>last_name</code></li>
+      <li>URL<code>url</code></li>
+      <li>Company<code>company</code></li>
+      <li>Position<code>position</code></li>
+      <li>Connected on<code>connected_on</code></li>
+    </ul>
+    <p class="note">A name, a link and a job title, as of the day you connected.</p>
+  </div>
+  <div class="arrow">Enrichment<svg width="110" height="24" viewBox="0 0 110 24" aria-hidden="true"><path d="M2 12h100M92 4l10 8-10 8" fill="none" stroke="#e8702a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  <div class="col after">
+    <div class="top"><div><div class="mono">After</div><h3>Enriched contact record</h3></div><div class="n" id="en-n">0<small>fields</small></div></div>
+    <div class="scroll" id="en-scroll"></div>
+  </div>
+  <p class="hint">Scroll the list, or hover to pause it</p>
 </section>
 
 <!-- 4 BUILDER'S FAVES -->
@@ -1194,6 +1243,32 @@ addEventListener('keydown',e=>{
   else if(e.key==='f')$('#fs').click();
   else if(e.key==='g'){anyOv?close():open('ov-list')}
 });
+
+/* data enrichment: grouped field list, slow auto-scroll on its slide */
+(()=>{
+const G=[
+ ['What we sent','input_first_name input_last_name input_profile input_company input_email',1],
+ ['Match','status likelihood id'],
+ ['Person','sex birth_year birth_date'],
+ ['Social profiles','linkedin_url linkedin_username linkedin_id facebook_url facebook_username facebook_id twitter_url twitter_username github_url github_username profiles'],
+ ['Contact','work_email personal_emails recommended_personal_email mobile_phone phone_numbers emails'],
+ ['Current role','industry job_title job_title_role job_title_sub_role job_title_class job_title_levels job_start_date job_last_changed job_last_verified'],
+ ['Company','job_company_id job_company_name job_company_website job_company_size job_company_founded job_company_industry job_company_industry_v2 job_company_linkedin_url job_company_linkedin_id job_company_facebook_url job_company_twitter_url'],
+ ['Company location','job_company_location_name job_company_location_locality job_company_location_metro job_company_location_region job_company_location_geo job_company_location_street_address job_company_location_address_line_2 job_company_location_postal_code job_company_location_country job_company_location_continent'],
+ ['Where they live','location_name location_locality location_metro location_region location_country location_continent location_street_address location_address_line_2 location_postal_code location_geo location_last_updated location_names regions countries street_addresses'],
+ ['Background','experience education skills interests'],
+ ['Data quality','profile_score activity_score dataset_version tier found_in_count sources']
+];
+const box=$('#en-scroll');let n=0;
+box.innerHTML=G.map(([t,f,inp])=>{const a=f.split(' ');n+=a.length;return `<div class="grp"><h4>${t}<span>${a.length}</span></h4><ul>${a.map(x=>`<li${inp?' class="in"':''}>${x}</li>`).join('')}</ul></div>`}).join('');
+$('#en-n').firstChild.nodeValue=n;
+const sec=$('#enrich');let hold=false,pos=0,last=0;
+box.addEventListener('mouseenter',()=>hold=true);box.addEventListener('mouseleave',()=>{hold=false;pos=box.scrollTop});
+box.addEventListener('wheel',()=>{pos=box.scrollTop},{passive:true});
+(function tick(t){const dt=Math.min(t-last,50);last=t;
+ if(sec.classList.contains('on')&&!hold){const max=box.scrollHeight-box.clientHeight;pos+=dt*.025;if(pos>max+60)pos=-30;box.scrollTop=Math.max(0,pos)}
+ requestAnimationFrame(tick)})(0);
+})();
 
 /* feature tiles + detail */
 const F=[
